@@ -28,7 +28,7 @@ return [
 
     'version' => env('APP_VERSION', '2.5.0'),
 
-    'edition' => env('APP_EDITION', 'Enterprise Pro'),
+    'edition' => env('APP_EDITION', 'Full Edition'),
 
     /*
     |--------------------------------------------------------------------------

@@ -489,28 +489,12 @@
 
                 </a>
 
-                {{-- Presensi Guru PRO --}}
-                @if (($site_settings['feature_absensi_guru'] ?? '0') === '1')
-                    <a href="{{ route('tu.teacher-attendance.index') }}"
-                        class="flex items-center justify-between px-3 py-2.5 rounded-lg text-blue-100 hover:bg-blue-800 {{ request()->routeIs('tu.teacher-attendance.*') ? 'bg-blue-800 border-l-4 border-blue-400' : '' }}">
-                        <div class="flex items-center">
-                            <i class="fas fa-user-clock w-5 mr-3 text-center text-emerald-400"></i>
-                            <span>Presensi Guru & GTK</span>
-                        </div>
-                        <span class="text-[10px] bg-emerald-500 text-white font-bold px-1.5 py-0.5 rounded shadow-sm">AKTIF</span>
-                    </a>
-                @else
-                    <button type="button" onclick="openProModal('absensi_guru')"
-                        class="w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-blue-200/90 hover:bg-blue-800 hover:text-white transition-colors group text-left cursor-pointer">
-                        <div class="flex items-center">
-                            <i class="fas fa-user-clock w-5 mr-3 text-center text-amber-400 group-hover:scale-110 transition-transform"></i>
-                            <span>Presensi Guru & GTK</span>
-                        </div>
-                        <span class="text-[10px] bg-gradient-to-r from-amber-400 to-amber-500 text-slate-900 font-extrabold px-1.5 py-0.5 rounded shadow flex items-center gap-1">
-                            <i class="fas fa-lock text-[9px]"></i> PRO
-                        </span>
-                    </button>
-                @endif
+                {{-- Presensi Guru & GTK --}}
+                <a href="{{ route('tu.teacher-attendance.index') }}"
+                    class="flex items-center px-3 py-2.5 rounded-lg {{ request()->routeIs('tu.teacher-attendance.*') ? 'bg-blue-800 text-white border-l-4 border-blue-400' : 'text-blue-100 hover:bg-blue-800' }}">
+                    <i class="fas fa-user-clock w-5 mr-3 text-center"></i>
+                    <span>Presensi Guru & GTK</span>
+                </a>
 
                 <a href="{{ route('tu.student.index') }}"
 
@@ -520,28 +504,12 @@
 
                 </a>
 
-                {{-- Tagihan & SPP PRO --}}
-                @if (($site_settings['feature_spp_billing'] ?? '0') === '1')
-                    <a href="{{ route('tu.billing.index') }}"
-                        class="flex items-center justify-between px-3 py-2.5 rounded-lg {{ request()->routeIs('tu.billing.*') ? 'bg-blue-800 border-l-4 border-blue-400' : '' }}">
-                        <div class="flex items-center">
-                            <i class="fas fa-money-bill-wave w-5 mr-3 text-center text-emerald-400"></i>
-                            <span>Tagihan & SPP Siswa</span>
-                        </div>
-                        <span class="text-[10px] bg-emerald-500 text-white font-bold px-1.5 py-0.5 rounded shadow-sm">AKTIF</span>
-                    </a>
-                @else
-                    <button type="button" onclick="openProModal('spp_billing')"
-                        class="w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-blue-200/90 hover:bg-blue-800 hover:text-white transition-colors group text-left cursor-pointer">
-                        <div class="flex items-center">
-                            <i class="fas fa-money-bill-wave w-5 mr-3 text-center text-amber-400 group-hover:scale-110 transition-transform"></i>
-                            <span>Tagihan & SPP Siswa</span>
-                        </div>
-                        <span class="text-[10px] bg-gradient-to-r from-amber-400 to-amber-500 text-slate-900 font-extrabold px-1.5 py-0.5 rounded shadow flex items-center gap-1">
-                            <i class="fas fa-lock text-[9px]"></i> PRO
-                        </span>
-                    </button>
-                @endif
+                {{-- Tagihan & SPP Siswa --}}
+                <a href="{{ route('tu.billing.index') }}"
+                    class="flex items-center px-3 py-2.5 rounded-lg {{ request()->routeIs('tu.billing.*') ? 'bg-blue-800 text-white border-l-4 border-blue-400' : 'text-blue-100 hover:bg-blue-800' }}">
+                    <i class="fas fa-money-bill-wave w-5 mr-3 text-center"></i>
+                    <span>Tagihan & SPP Siswa</span>
+                </a>
 
 
 
@@ -587,17 +555,11 @@
 
                 </a>
 
-                {{-- CBT Ujian Online PRO --}}
-                <button type="button" onclick="openProModal('cbt_exam')"
-                    class="w-full flex items-center justify-between px-4 py-2 text-blue-200/90 hover:bg-blue-800 hover:text-white transition-colors group text-left cursor-pointer">
-                    <div class="flex items-center">
-                        <i class="fas fa-laptop-code w-5 mr-3 text-center text-amber-400 group-hover:scale-110 transition-transform"></i>
-                        <span>CBT Ujian Online</span>
-                    </div>
-                    <span class="text-[10px] bg-gradient-to-r from-amber-400 to-amber-500 text-slate-900 font-extrabold px-1.5 py-0.5 rounded shadow flex items-center gap-1">
-                        <i class="fas fa-lock text-[9px]"></i> PRO
-                    </span>
-                </button>
+                {{-- CBT Ujian Online --}}
+                <a href="{{ route('tu.cbt.index') }}"
+                    class="flex items-center px-4 py-2 text-gray-100 hover:bg-blue-800 {{ request()->routeIs('tu.cbt.*') ? 'bg-blue-800 border-l-4 border-blue-400' : '' }}">
+                    <i class="fas fa-laptop-code w-5 mr-3 text-center"></i> <span>CBT Ujian Online</span>
+                </a>
 
 
 
@@ -633,28 +595,11 @@
 
                 </a>
 
-                {{-- Kelulusan & SKL PRO --}}
-                @if (($site_settings['feature_kelulusan_skl'] ?? '0') === '1')
-                    <a href="{{ route('tu.graduations.index') }}"
-                        class="flex items-center justify-between px-4 py-2 text-gray-100 hover:bg-blue-800 {{ request()->routeIs('tu.graduations.*') ? 'bg-blue-800 border-l-4 border-blue-400' : '' }}">
-                        <div class="flex items-center">
-                            <i class="fas fa-graduation-cap w-5 mr-3 text-center text-emerald-400"></i>
-                            <span>Kelulusan & SKL</span>
-                        </div>
-                        <span class="text-[10px] bg-emerald-500 text-white font-bold px-1.5 py-0.5 rounded shadow-sm">AKTIF</span>
-                    </a>
-                @else
-                    <button type="button" onclick="openProModal('kelulusan_skl')"
-                        class="w-full flex items-center justify-between px-4 py-2 text-blue-200/90 hover:bg-blue-800 hover:text-white transition-colors group text-left cursor-pointer">
-                        <div class="flex items-center">
-                            <i class="fas fa-graduation-cap w-5 mr-3 text-center text-amber-400 group-hover:scale-110 transition-transform"></i>
-                            <span>Kelulusan & SKL</span>
-                        </div>
-                        <span class="text-[10px] bg-gradient-to-r from-amber-400 to-amber-500 text-slate-900 font-extrabold px-1.5 py-0.5 rounded shadow flex items-center gap-1">
-                            <i class="fas fa-lock text-[9px]"></i> PRO
-                        </span>
-                    </button>
-                @endif
+                {{-- Kelulusan & SKL --}}
+                <a href="{{ route('tu.graduations.index') }}"
+                    class="flex items-center px-4 py-2 text-gray-100 hover:bg-blue-800 {{ request()->routeIs('tu.graduations.*') ? 'bg-blue-800 border-l-4 border-blue-400' : '' }}">
+                    <i class="fas fa-graduation-cap w-5 mr-3 text-center"></i> <span>Kelulusan & SKL</span>
+                </a>
 
                 <a href="{{ route('tu.guest-books.index') }}"
 
@@ -696,17 +641,11 @@
 
                 </a>
 
-                {{-- WhatsApp Gateway PRO --}}
-                <button type="button" onclick="openProModal('whatsapp_gateway')"
-                    class="w-full flex items-center justify-between px-4 py-2 text-blue-200/90 hover:bg-blue-800 hover:text-white transition-colors group text-left cursor-pointer">
-                    <div class="flex items-center">
-                        <i class="fab fa-whatsapp w-5 mr-3 text-center text-amber-400 group-hover:scale-110 transition-transform"></i>
-                        <span>WhatsApp Gateway</span>
-                    </div>
-                    <span class="text-[10px] bg-gradient-to-r from-amber-400 to-amber-500 text-slate-900 font-extrabold px-1.5 py-0.5 rounded shadow flex items-center gap-1">
-                        <i class="fas fa-lock text-[9px]"></i> PRO
-                    </span>
-                </button>
+                {{-- WhatsApp Gateway --}}
+                <a href="{{ route('tu.whatsapp.index') }}"
+                    class="flex items-center px-4 py-2 text-gray-100 hover:bg-blue-800 {{ request()->routeIs('tu.whatsapp.*') ? 'bg-blue-800 border-l-4 border-blue-400' : '' }}">
+                    <i class="fab fa-whatsapp w-5 mr-3 text-center"></i> <span>WhatsApp Gateway</span>
+                </a>
 
                 <a href="{{ route('tu.posts.index') }}"
 
@@ -834,28 +773,11 @@
 
                 </a>
 
-                {{-- Kelulusan Siswa PRO --}}
-                @if (($site_settings['feature_kelulusan_skl'] ?? '0') === '1')
-                    <a href="{{ route('tu.graduations.index') }}"
-                        class="flex items-center justify-between px-3 py-2.5 rounded-lg {{ request()->routeIs('tu.graduations.*') ? 'bg-blue-800 text-white border-l-4 border-blue-400' : 'text-blue-100 hover:bg-blue-800' }}">
-                        <div class="flex items-center">
-                            <i class="fas fa-graduation-cap w-5 mr-3 text-center text-emerald-400"></i>
-                            <span>Kelulusan Siswa</span>
-                        </div>
-                        <span class="text-[10px] bg-emerald-500 text-white font-bold px-1.5 py-0.5 rounded shadow-sm">AKTIF</span>
-                    </a>
-                @else
-                    <button type="button" onclick="openProModal('kelulusan_skl')"
-                        class="w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-blue-200/90 hover:bg-blue-800 hover:text-white transition-colors group text-left cursor-pointer">
-                        <div class="flex items-center">
-                            <i class="fas fa-graduation-cap w-5 mr-3 text-center text-amber-400 group-hover:scale-110 transition-transform"></i>
-                            <span>Kelulusan Siswa</span>
-                        </div>
-                        <span class="text-[10px] bg-gradient-to-r from-amber-400 to-amber-500 text-slate-900 font-extrabold px-1.5 py-0.5 rounded shadow flex items-center gap-1">
-                            <i class="fas fa-lock text-[9px]"></i> PRO
-                        </span>
-                    </button>
-                @endif
+                {{-- Kelulusan Siswa --}}
+                <a href="{{ route('tu.graduations.index') }}"
+                    class="flex items-center px-3 py-2.5 rounded-lg {{ request()->routeIs('tu.graduations.*') ? 'bg-blue-800 text-white border-l-4 border-blue-400' : 'text-blue-100 hover:bg-blue-800' }}">
+                    <i class="fas fa-graduation-cap w-5 mr-3 text-center"></i> Kelulusan Siswa
+                </a>
 
                 <a href="{{ route('tu.guest-books.index') }}"
 
@@ -913,17 +835,11 @@
 
                 </a>
 
-                {{-- CBT Ujian Online PRO --}}
-                <button type="button" onclick="openProModal('cbt_exam')"
-                    class="w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-blue-200/90 hover:bg-blue-800 hover:text-white transition-colors group text-left cursor-pointer">
-                    <div class="flex items-center">
-                        <i class="fas fa-laptop-code w-5 mr-3 text-center text-amber-400 group-hover:scale-110 transition-transform"></i>
-                        <span>CBT Ujian Online</span>
-                    </div>
-                    <span class="text-[10px] bg-gradient-to-r from-amber-400 to-amber-500 text-slate-900 font-extrabold px-1.5 py-0.5 rounded shadow flex items-center gap-1">
-                        <i class="fas fa-lock text-[9px]"></i> PRO
-                    </span>
-                </button>
+                {{-- CBT Ujian Online --}}
+                <a href="{{ route('tu.cbt.index') }}"
+                    class="flex items-center px-3 py-2.5 rounded-lg {{ request()->routeIs('tu.cbt.*') ? 'bg-blue-800 text-white border-l-4 border-blue-400' : 'text-blue-100 hover:bg-blue-800' }}">
+                    <i class="fas fa-laptop-code w-5 mr-3 text-center"></i> CBT Ujian Online
+                </a>
 
 
 
@@ -957,17 +873,11 @@
 
                 </a>
 
-                {{-- WhatsApp Gateway PRO --}}
-                <button type="button" onclick="openProModal('whatsapp_gateway')"
-                    class="w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-blue-200/90 hover:bg-blue-800 hover:text-white transition-colors group text-left cursor-pointer">
-                    <div class="flex items-center">
-                        <i class="fab fa-whatsapp w-5 mr-3 text-center text-amber-400 group-hover:scale-110 transition-transform"></i>
-                        <span>WhatsApp Gateway</span>
-                    </div>
-                    <span class="text-[10px] bg-gradient-to-r from-amber-400 to-amber-500 text-slate-900 font-extrabold px-1.5 py-0.5 rounded shadow flex items-center gap-1">
-                        <i class="fas fa-lock text-[9px]"></i> PRO
-                    </span>
-                </button>
+                {{-- WhatsApp Gateway --}}
+                <a href="{{ route('tu.whatsapp.index') }}"
+                    class="flex items-center px-3 py-2.5 rounded-lg {{ request()->routeIs('tu.whatsapp.*') ? 'bg-blue-800 text-white border-l-4 border-blue-400' : 'text-blue-100 hover:bg-blue-800' }}">
+                    <i class="fab fa-whatsapp w-5 mr-3 text-center"></i> WhatsApp Gateway
+                </a>
 
 
 
@@ -1033,28 +943,11 @@
 
                     @if ($isWaliKelasAkhir)
 
-                        {{-- Kelulusan Siswa PRO --}}
-                        @if (($site_settings['feature_kelulusan_skl'] ?? '0') === '1')
-                            <a href="{{ route('teacher.graduation') }}"
-                                class="flex items-center justify-between px-3 py-2.5 rounded-lg {{ request()->routeIs('teacher.graduation') ? 'bg-blue-800 text-white border-l-4 border-blue-400' : 'text-blue-100 hover:bg-blue-800' }}">
-                                <div class="flex items-center">
-                                    <i class="fas fa-graduation-cap w-5 mr-3 text-center text-emerald-400"></i>
-                                    <span>Kelulusan Siswa</span>
-                                </div>
-                                <span class="text-[10px] bg-emerald-500 text-white font-bold px-1.5 py-0.5 rounded shadow-sm">AKTIF</span>
-                            </a>
-                        @else
-                            <button type="button" onclick="openProModal('kelulusan_skl')"
-                                class="w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-blue-200/90 hover:bg-blue-800 hover:text-white transition-colors group text-left cursor-pointer">
-                                <div class="flex items-center">
-                                    <i class="fas fa-graduation-cap w-5 mr-3 text-center text-amber-400 group-hover:scale-110 transition-transform"></i>
-                                    <span>Kelulusan Siswa</span>
-                                </div>
-                                <span class="text-[10px] bg-gradient-to-r from-amber-400 to-amber-500 text-slate-900 font-extrabold px-1.5 py-0.5 rounded shadow flex items-center gap-1">
-                                    <i class="fas fa-lock text-[9px]"></i> PRO
-                                </span>
-                            </button>
-                        @endif
+                        {{-- Kelulusan Siswa --}}
+                        <a href="{{ route('teacher.graduation') }}"
+                            class="flex items-center px-3 py-2.5 rounded-lg {{ request()->routeIs('teacher.graduation') ? 'bg-blue-800 text-white border-l-4 border-blue-400' : 'text-blue-100 hover:bg-blue-800' }}">
+                            <i class="fas fa-graduation-cap w-5 mr-3 text-center"></i> Kelulusan Siswa
+                        </a>
 
                     @else
 
@@ -1162,7 +1055,7 @@
 
                 <span class="px-2 py-0.5 rounded bg-blue-900 text-blue-200 font-mono text-[10px] font-semibold border border-blue-800/80">
 
-                    v{{ config('app.version', '2.5.0') }} Pro
+                    v{{ config('app.version', '2.5.0') }}
 
                 </span>
 
@@ -1234,7 +1127,7 @@
 
                 <i class="fas fa-shield-alt text-blue-600"></i>
 
-                <span>Versi {{ config('app.version', '2.5.0') }} &bull; {{ config('app.edition', 'Enterprise Pro') }}</span>
+                <span>Versi {{ config('app.version', '2.5.0') }} &bull; {{ config('app.edition', 'Full Edition') }}</span>
 
             </span>
 
@@ -1491,8 +1384,6 @@
     </script>
 
     @stack('js')
-
-@include('partials.pro-modal')
 
 </body>
 

@@ -11,7 +11,7 @@ use Illuminate\View\View;
 class TeacherAttendanceController extends Controller
 {
     /**
-     * Menampilkan rekap presensi harian Guru & Tenaga Kependidikan (Fitur PRO).
+     * Menampilkan rekap presensi harian Guru & Tenaga Kependidikan.
      */
     public function index(Request $request): View
     {

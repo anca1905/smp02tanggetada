@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Presensi Guru & GTK (PRO)')
+@section('title', 'Presensi Guru & GTK')
 
 @section('content')
 <div class="space-y-6">
@@ -8,8 +8,7 @@
     <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 p-6 rounded-2xl text-white shadow-lg" style="background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%); background-color: #1e3a8a;">
         <div>
             <div class="flex items-center gap-2 mb-1">
-                <span class="bg-amber-400 text-amber-950 text-xs font-bold px-2 py-0.5 rounded shadow">👑 FITUR PRO</span>
-                <span class="bg-emerald-500/20 text-emerald-300 text-xs font-semibold px-2 py-0.5 rounded border border-emerald-400/30">AKTIF</span>
+                <span class="bg-white/15 text-blue-100 text-xs font-semibold px-2.5 py-0.5 rounded border border-white/20">SDM & GTK</span>
             </div>
             <h1 class="text-2xl font-bold">Presensi Harian Guru & GTK</h1>
             <p class="text-blue-200 text-sm mt-1">Pemantauan kehadiran tenaga pendidik & kependidikan secara real-time.</p>

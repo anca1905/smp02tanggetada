@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Skillance Control Center - Manajemen Fitur PRO</title>
+    <title>Skillance Control Center - Kontrol Sistem</title>
     @include('partials.favicon')
     <meta name="robots" content="noindex, nofollow, noarchive">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -375,7 +375,7 @@
                 <div class="brand-icon">⚡</div>
                 <div class="brand-text">
                     <h2>SKILLANCE CONTROL CENTER</h2>
-                    <p>Developer Master Portal & Modular Feature Activation</p>
+                    <p>Developer Master Portal &amp; Service Control</p>
                 </div>
             </div>
             <div class="nav-actions">
@@ -443,19 +443,19 @@
             @csrf
 
             <div class="section-header">
-                <h3>🎛️ Sakelar Modul Fitur PRO (Modular Add-ons)</h3>
-                <span style="font-size: 12px; color: #94a3b8;">Hanya fitur bertanda <strong>AKTIF</strong> yang akan muncul di menu sekolah.</span>
+                <h3>✅ Status Modul Sistem (Full Edition)</h3>
+                <span style="font-size: 12px; color: #10b981;">Seluruh modul sekolah terbuka gratis dan aktif penuh.</span>
             </div>
 
             <div style="margin-bottom: 16px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; background: rgba(30, 41, 59, 0.6); padding: 12px 18px; border-radius: 12px; border: 1px solid #334155;">
                 <div style="font-size: 13px; color: #cbd5e1;">
-                    <strong>Mode Sekali Bayar (Full Unlock):</strong> Kontrol aktivasi seluruh modul sekolah secara serentak.
+                    <strong>Mode Full Edition:</strong> Seluruh modul sekolah terbuka penuh tanpa kunci fitur.
                 </div>
                 <div style="display: flex; gap: 8px;">
                     <button type="button" onclick="toggleAllFeatures(true)" class="btn" style="background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.4); padding: 6px 14px; font-size: 12px;">
-                        ⚡ Buka Semua (Sekali Bayar)
+                        ⚡ Aktifkan Semua Modul
                     </button>
-                    <button type="button" onclick="toggleAllFeatures(false)" class="btn" style="background: rgba(239, 68, 68, 0.2); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.4); padding: 6px 14px; font-size: 12px;">
+                    <button type="button" onclick="toggleAllFeatures(false)" class="btn" style="display: none;">
                         🔒 Kunci Semua
                     </button>
                 </div>
@@ -504,7 +504,7 @@
                 <div class="audit-grid">
                     <div class="audit-item">
                         <div class="audit-label">App Release</div>
-                        <div class="audit-val">v{{ config('app.version', '2.5.0') }} ({{ config('app.edition', 'Enterprise Pro') }})</div>
+                        <div class="audit-val">v{{ config('app.version', '2.5.0') }} ({{ config('app.edition', 'Full Edition') }})</div>
                     </div>
                     <div class="audit-item">
                         <div class="audit-label">Environment</div>

@@ -173,7 +173,7 @@
         <div class="brand-header">
             <div class="shield-icon">🔐</div>
             <h1>Skillance Gateway</h1>
-            <p>Portal Khusus Pengembang & Konfigurasi Fitur PRO</p>
+            <p>Portal Khusus Pengembang &amp; Kontrol Sistem</p>
         </div>
 
         @if ($errors->any())

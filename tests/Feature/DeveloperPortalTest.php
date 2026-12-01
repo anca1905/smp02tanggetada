@@ -46,30 +46,35 @@ class DeveloperPortalTest extends TestCase
         $this->assertTrue(session('skillance_dev_authenticated'));
     }
 
-    public function test_feature_gate_aborts_404_when_feature_disabled(): void
+    public function test_previously_gated_modules_are_accessible_for_free(): void
     {
         Setting::updateOrCreate(['key' => 'feature_spp_billing'], ['value' => '0']);
         Setting::updateOrCreate(['key' => 'feature_absensi_guru'], ['value' => '0']);
+        Setting::updateOrCreate(['key' => 'feature_kelulusan_skl'], ['value' => '0']);
 
         $operator = \App\Models\Operator::create([
             'name' => 'Operator Test',
-            'username' => uniqid('op_gate_'),
+            'username' => uniqid('op_free_'),
             'password' => bcrypt('password'),
             'role' => 'SMP',
         ]);
 
-        // Testing direct access while disabled
-        $responseBilling = $this->actingAs($operator, 'operator')->get('/tu/billing');
-        $this->assertEquals(404, $responseBilling->getStatusCode());
-
-        $responseTeacherAttendance = $this->actingAs($operator, 'operator')->get('/tu/teacher-attendance');
-        $this->assertEquals(404, $responseTeacherAttendance->getStatusCode());
+        $this->actingAs($operator, 'operator')->get('/tu/billing')->assertStatus(200);
+        $this->actingAs($operator, 'operator')->get('/tu/teacher-attendance')->assertStatus(200)
+            ->assertDontSee('FITUR PRO')
+            ->assertDontSee('(PRO)');
+        $this->actingAs($operator, 'operator')->get('/tu/graduations')->assertStatus(200);
+        $this->actingAs($operator, 'operator')->get('/tu/cbt')->assertStatus(200)
+            ->assertSee('CBT Ujian Online');
+        $this->actingAs($operator, 'operator')->get('/tu/whatsapp-gateway')->assertStatus(200)
+            ->assertSee('WhatsApp Gateway');
     }
 
-    public function test_sidebar_displays_sims_pro_module_section(): void
+    public function test_sidebar_displays_all_modules_without_pro_badges_or_locks(): void
     {
         Setting::updateOrCreate(['key' => 'feature_absensi_guru'], ['value' => '0']);
         Setting::updateOrCreate(['key' => 'feature_spp_billing'], ['value' => '0']);
+        Setting::updateOrCreate(['key' => 'feature_kelulusan_skl'], ['value' => '0']);
 
         $operator = \App\Models\Operator::create([
             'name' => 'Operator Sidebar Test',
@@ -82,11 +87,48 @@ class DeveloperPortalTest extends TestCase
 
         $response->assertStatus(200);
         $response->assertSee('Kelulusan & SKL', false);
-        $response->assertSee('Presensi Guru');
+        $response->assertSee('Presensi Guru & GTK', false);
         $response->assertSee('Tagihan & SPP Siswa', false);
         $response->assertSee('WhatsApp Gateway');
         $response->assertSee('CBT Ujian Online');
-        $response->assertSee('simsProModal');
+        $response->assertSee('Full Edition');
+        $response->assertDontSee('simsProModal');
+        $response->assertDontSee('openProModal');
+        $response->assertDontSee('FITUR PRO');
+        $response->assertDontSee('Enterprise Pro');
+        $response->assertDontSee('fa-lock');
+    }
+
+    public function test_principal_and_teacher_sidebars_and_public_layout_have_no_pro_locks(): void
+    {
+        $principal = \App\Models\Operator::factory()->create([
+            'role_operator' => 'Kepala Sekolah',
+        ]);
+
+        $principalResponse = $this->actingAs($principal, 'operator')->get('/principal/dashboard');
+        $principalResponse->assertStatus(200);
+        $principalResponse->assertSee('Kelulusan Siswa');
+        $principalResponse->assertSee('CBT Ujian Online');
+        $principalResponse->assertSee('WhatsApp Gateway');
+        $principalResponse->assertDontSee('simsProModal');
+        $principalResponse->assertDontSee('openProModal');
+        $principalResponse->assertDontSee('fa-lock');
+
+        $teacher = \App\Models\Teacher::factory()->create([
+            'homeroom_class' => 'Kelas 9A',
+        ]);
+
+        $teacherResponse = $this->actingAs($teacher, 'teacher')->get('/teacher/dashboard');
+        $teacherResponse->assertStatus(200);
+        $teacherResponse->assertSee('Kelulusan Siswa');
+        $teacherResponse->assertDontSee('simsProModal');
+        $teacherResponse->assertDontSee('openProModal');
+        $teacherResponse->assertDontSee('fa-lock');
+
+        $publicResponse = $this->get('/');
+        $publicResponse->assertStatus(200);
+        $publicResponse->assertSee('Full Edition');
+        $publicResponse->assertDontSee('Enterprise Pro');
     }
 
     public function test_favicon_renders_uploaded_school_logo(): void

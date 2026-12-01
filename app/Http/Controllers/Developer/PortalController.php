@@ -11,9 +11,9 @@ use Illuminate\View\View;
 class PortalController extends Controller
 {
     /**
-     * Daftar seluruh modul PRO yang dikontrol oleh pengembang.
+     * Daftar seluruh modul sistem yang tersedia pada platform.
      */
-    protected array $proFeatures = [
+    protected array $modules = [
         'feature_absensi_guru' => [
             'name' => 'Presensi Guru & Pegawai GTK',
             'desc' => 'Mencatat jam masuk/pulang guru, foto kehadiran, dan rekap dinas sertifikasi.',
@@ -85,7 +85,7 @@ class PortalController extends Controller
     }
 
     /**
-     * Tampilkan Portal Manajemen Fitur PRO.
+     * Tampilkan Portal Kontrol Sistem.
      */
     public function index(): View|RedirectResponse
     {
@@ -93,13 +93,10 @@ class PortalController extends Controller
             return redirect()->route('dev.portal.login')->withErrors(['secret_key' => 'Sesi telah berakhir, silakan masukkan kunci kembali.']);
         }
 
-        $featureKeys = array_keys($this->proFeatures);
-        $activeSettings = Setting::whereIn('key', $featureKeys)->pluck('value', 'key')->toArray();
-
         $features = [];
-        foreach ($this->proFeatures as $key => $meta) {
+        foreach ($this->modules as $key => $meta) {
             $features[$key] = array_merge($meta, [
-                'is_active' => ($activeSettings[$key] ?? '0') === '1',
+                'is_active' => true,
             ]);
         }
 
@@ -146,7 +143,7 @@ class PortalController extends Controller
     }
 
     /**
-     * Simpan Perubahan Fitur PRO.
+     * Simpan Perubahan Konfigurasi Modul (seluruh modul selalu aktif gratis).
      */
     public function update(Request $request): RedirectResponse
     {
@@ -154,15 +151,14 @@ class PortalController extends Controller
             return redirect()->route('dev.portal.login');
         }
 
-        foreach (array_keys($this->proFeatures) as $key) {
-            $value = $request->has($key) ? '1' : '0';
+        foreach (array_keys($this->modules) as $key) {
             Setting::updateOrCreate(
                 ['key' => $key],
-                ['value' => $value]
+                ['value' => '1']
             );
         }
 
-        return back()->with('success', 'Konfigurasi Fitur PRO Berhasil Diperbarui.');
+        return back()->with('success', 'Seluruh modul sistem aktif dan tersedia gratis.');
     }
 
     /**

@@ -628,7 +628,7 @@
             <div class="px-5 py-3 text-center text-xs text-gray-400 border-t border-gray-100 bg-gray-50/70">
                 <span class="font-semibold text-gray-600">SIMS v{{ config('app.version', '2.5.0') }}</span>
                 <span class="mx-1">&bull;</span>
-                <span class="text-blue-600 font-medium">{{ config('app.edition', 'Enterprise Pro') }}</span>
+                <span class="text-blue-600 font-medium">{{ config('app.edition', 'Full Edition') }}</span>
             </div>
 
         </div>
@@ -740,7 +740,7 @@
                 <div class="flex items-center gap-2">
                     <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gray-800 text-gray-300 text-xs border border-gray-700/80 shadow-sm">
                         <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                        <span>v{{ config('app.version', '2.5.0') }} {{ config('app.edition', 'Enterprise Pro') }}</span>
+                        <span>v{{ config('app.version', '2.5.0') }} &bull; {{ config('app.edition', 'Full Edition') }}</span>
                     </span>
                 </div>
 

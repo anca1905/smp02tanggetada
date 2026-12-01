@@ -309,7 +309,6 @@ Route::middleware(['auth:operator'])
         ]);
 
         Route::controller(BillingController::class)
-            ->middleware('feature.enabled:feature_spp_billing')
             ->prefix('billing')
             ->name('billing.')
             ->group(function () {
@@ -320,12 +319,14 @@ Route::middleware(['auth:operator'])
             });
 
         Route::controller(TeacherAttendanceController::class)
-            ->middleware('feature.enabled:feature_absensi_guru')
             ->prefix('teacher-attendance')
             ->name('teacher-attendance.')
             ->group(function () {
                 Route::get('/', 'index')->name('index');
             });
+
+        Route::view('/cbt', 'tu.modules.cbt')->name('cbt.index');
+        Route::view('/whatsapp-gateway', 'tu.modules.whatsapp')->name('whatsapp.index');
 
         Route::controller(AdminTuSettingsController::class)
             ->prefix('settings')
@@ -523,9 +524,9 @@ Route::get('/dokumen/{file?}', function (?string $file = 'berkas-smp2-tanggetada
 
 /*
 |--------------------------------------------------------------------------
-| Skillance Developer & PRO Module Control Gateway
+| Skillance Developer & System Control Gateway
 |--------------------------------------------------------------------------
-| Jalur rahasia pengembang sistem untuk aktivasi fitur PRO & audit keamanan.
+| Jalur khusus pengembang sistem untuk kontrol layanan & audit keamanan.
 | Tidak ditampilkan di menu publik / web manapun.
 */
 Route::prefix('skillance-control')->name('dev.portal.')->group(function () {
