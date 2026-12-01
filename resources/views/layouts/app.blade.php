@@ -925,6 +925,11 @@
 
                 </a>
 
+                <a href="{{ route('teacher.cbt.index') }}"
+                    class="flex items-center px-3 py-2.5 rounded-lg {{ request()->routeIs('teacher.cbt.*') ? 'bg-blue-800 text-white border-l-4 border-blue-400' : 'text-blue-100 hover:bg-blue-800' }}">
+                    <i class="fas fa-laptop-code w-5 mr-3 text-center"></i> CBT Ujian Online
+                </a>
+
 
 
                 {{-- MENU WALI KELAS --}}

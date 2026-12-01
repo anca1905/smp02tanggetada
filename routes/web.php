@@ -5,6 +5,7 @@ use App\Http\Controllers\AdminTu\AchievementController;
 // Auth & Public Controllers
 use App\Http\Controllers\AdminTu\BillingController;
 use App\Http\Controllers\AdminTu\BorrowingController;
+use App\Http\Controllers\AdminTu\CbtController as AdminTuCbtController;
 use App\Http\Controllers\AdminTu\ClassroomController;
 use App\Http\Controllers\AdminTu\CounselingController;
 use App\Http\Controllers\AdminTu\DashboardController as AdminTuDashboardController;
@@ -31,7 +32,9 @@ use App\Http\Controllers\Developer\PortalController as DeveloperPortalController
 use App\Http\Controllers\GraduationController;
 use App\Http\Controllers\Principal\DashboardController as PrincipalDashboardController;
 use App\Http\Controllers\PublicController;
+use App\Http\Controllers\Student\CbtController as StudentCbtController;
 use App\Http\Controllers\Student\LearningController;
+use App\Http\Controllers\Teacher\CbtController as TeacherCbtController;
 use App\Http\Controllers\Teacher\DashboardController as TeacherDashboardController;
 use App\Http\Controllers\Teacher\PromotionController;
 use App\Http\Controllers\Teacher\SettingController as TeacherSettingsController;
@@ -239,6 +242,34 @@ Route::middleware(['auth:teacher'])
             TeachingController::class,
             'gradeSubmission',
         ])->name('lms.assignment.grade');
+
+        // CBT Ujian Online (Guru)
+        Route::controller(TeacherCbtController::class)
+            ->prefix('cbt')
+            ->name('cbt.')
+            ->group(function () {
+                Route::get('/', 'index')->name('index');
+                Route::post('/', 'store')->name('store');
+                Route::get('/template', 'downloadTemplate')->name('template');
+                Route::put('/{exam}', 'update')->name('update');
+                Route::delete('/{exam}', 'destroy')->name('destroy');
+                Route::post('/{exam}/token', 'regenerateToken')->name('token');
+                Route::post('/{exam}/status', 'updateStatus')->name('status');
+                Route::get('/{exam}/questions', 'questions')->name('questions');
+                Route::post('/{exam}/questions', 'storeQuestion')->name('questions.store');
+                Route::put('/{exam}/questions/{question}', 'updateQuestion')->name('questions.update');
+                Route::delete('/{exam}/questions/{question}', 'destroyQuestion')->name('questions.destroy');
+                Route::post('/{exam}/import', 'importQuestions')->name('questions.import');
+                Route::get('/{exam}/monitor', 'monitor')->name('monitor');
+                Route::get('/{exam}/monitor/data', 'monitorData')->name('monitor.data');
+                Route::post('/{exam}/attempts/{attempt}/unlock', 'unlockAttempt')->name('attempts.unlock');
+                Route::post('/{exam}/attempts/{attempt}/finish', 'forceFinishAttempt')->name('attempts.finish');
+                Route::delete('/{exam}/attempts/{attempt}', 'resetAttempt')->name('attempts.reset');
+                Route::get('/{exam}/results', 'results')->name('results');
+                Route::post('/{exam}/attempts/{attempt}/essay', 'saveEssayScores')->name('attempts.essay');
+                Route::post('/{exam}/sync-grades', 'syncGrades')->name('sync-grades');
+                Route::get('/{exam}/export-csv', 'exportResultsCsv')->name('export-csv');
+            });
     });
 
 /*
@@ -325,7 +356,34 @@ Route::middleware(['auth:operator'])
                 Route::get('/', 'index')->name('index');
             });
 
-        Route::view('/cbt', 'tu.modules.cbt')->name('cbt.index');
+        // CBT Ujian Online (Admin TU & Proktor)
+        Route::controller(AdminTuCbtController::class)
+            ->prefix('cbt')
+            ->name('cbt.')
+            ->group(function () {
+                Route::get('/', 'index')->name('index');
+                Route::post('/', 'store')->name('store');
+                Route::get('/template', 'downloadTemplate')->name('template');
+                Route::put('/{exam}', 'update')->name('update');
+                Route::delete('/{exam}', 'destroy')->name('destroy');
+                Route::post('/{exam}/token', 'regenerateToken')->name('token');
+                Route::post('/{exam}/status', 'updateStatus')->name('status');
+                Route::get('/{exam}/questions', 'questions')->name('questions');
+                Route::post('/{exam}/questions', 'storeQuestion')->name('questions.store');
+                Route::put('/{exam}/questions/{question}', 'updateQuestion')->name('questions.update');
+                Route::delete('/{exam}/questions/{question}', 'destroyQuestion')->name('questions.destroy');
+                Route::post('/{exam}/import', 'importQuestions')->name('questions.import');
+                Route::get('/{exam}/monitor', 'monitor')->name('monitor');
+                Route::get('/{exam}/monitor/data', 'monitorData')->name('monitor.data');
+                Route::post('/{exam}/attempts/{attempt}/unlock', 'unlockAttempt')->name('attempts.unlock');
+                Route::post('/{exam}/attempts/{attempt}/finish', 'forceFinishAttempt')->name('attempts.finish');
+                Route::delete('/{exam}/attempts/{attempt}', 'resetAttempt')->name('attempts.reset');
+                Route::get('/{exam}/results', 'results')->name('results');
+                Route::post('/{exam}/attempts/{attempt}/essay', 'saveEssayScores')->name('attempts.essay');
+                Route::post('/{exam}/sync-grades', 'syncGrades')->name('sync-grades');
+                Route::get('/{exam}/export-csv', 'exportResultsCsv')->name('export-csv');
+            });
+
         Route::view('/whatsapp-gateway', 'tu.modules.whatsapp')->name('whatsapp.index');
 
         Route::controller(AdminTuSettingsController::class)
@@ -492,6 +550,31 @@ Route::middleware(['auth:student'])
             LearningController::class,
             'submitAssignment',
         ])->name('lms.assignment.submit');
+        Route::get('/cbt', [StudentCbtController::class, 'studentIndex'])->name('cbt.index');
+    });
+
+/*
+|--------------------------------------------------------------------------
+| CBT Ujian Online Siswa Routes
+|--------------------------------------------------------------------------
+*/
+
+Route::controller(StudentCbtController::class)
+    ->prefix('cbt')
+    ->name('cbt.')
+    ->group(function () {
+        Route::get('/', 'portal')->name('portal');
+        Route::post('/enter', 'enter')->middleware('throttle:15,1')->name('enter');
+
+        Route::middleware('auth:student')->group(function () {
+            Route::post('/verify-token', 'verifyToken')->name('verify-token');
+            Route::get('/{exam}/confirm', 'confirm')->name('confirm');
+            Route::post('/{exam}/start', 'start')->name('start');
+            Route::get('/{exam}/work', 'work')->name('work');
+            Route::post('/{exam}/sync', 'sync')->name('sync');
+            Route::post('/{exam}/submit', 'submit')->name('submit');
+            Route::get('/{exam}/result', 'result')->name('result');
+        });
     });
 
 /*

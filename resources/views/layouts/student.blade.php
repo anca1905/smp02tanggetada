@@ -69,6 +69,13 @@
                 <span class="text-[10px] font-bold">Ruang Belajar</span>
             </a>
 
+            <a href="{{ route('student.cbt.index') }}" class="flex flex-col items-center {{ request()->routeIs('student.cbt.*') ? 'text-indigo-600' : 'text-gray-400 hover:text-indigo-400' }} transition">
+                <div class="{{ request()->routeIs('student.cbt.*') ? 'bg-indigo-50 p-2 rounded-xl mb-1' : 'mb-1' }}">
+                    <i class="fas fa-laptop-code text-xl"></i>
+                </div>
+                <span class="text-[10px] font-bold">CBT Ujian</span>
+            </a>
+
             <form action="{{ route('logout') }}" method="POST" class="flex flex-col items-center text-gray-400 hover:text-red-500 transition cursor-pointer" onclick="this.submit()">
                 @csrf
                 <div class="mb-1">

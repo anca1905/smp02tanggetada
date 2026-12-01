@@ -375,6 +375,7 @@
                             AKADEMIK <i class="fas fa-chevron-down text-[10px] text-gray-400"></i>
                         </button>
                         <div class="nav-dropdown-menu" style="min-width: 230px;">
+                            <a href="{{ route('cbt.portal') }}"><i class="fas fa-laptop-code w-4 text-blue-600"></i> CBT Ujian Online</a>
                             <a href="{{ route('public.kelulusan') }}"><i class="fas fa-graduation-cap w-4 text-blue-600"></i> Kelulusan &amp; SKL Online</a>
                             <a href="{{ route('public.prestasi') }}"><i class="fas fa-trophy w-4 text-amber-500"></i> Prestasi Siswa</a>
                             <a href="{{ route('public.perpustakaan') }}"><i class="fas fa-book-reader w-4 text-emerald-600"></i> Perpustakaan Digital</a>
@@ -543,6 +544,9 @@
                         <i class="fas fa-chevron-down chevron text-xs text-gray-400"></i>
                     </button>
                     <div id="acc-akademik" class="mobile-accordion-content pl-4 mt-1 space-y-1">
+                        <a href="{{ route('cbt.portal') }}" class="flex items-center gap-2 px-4 py-2 rounded-lg text-gray-600 hover:bg-blue-50 hover:text-blue-900 transition">
+                            <i class="fas fa-laptop-code text-xs text-blue-500"></i> CBT Ujian Online
+                        </a>
                         <a href="{{ route('public.kelulusan') }}" class="flex items-center gap-2 px-4 py-2 rounded-lg text-gray-600 hover:bg-blue-50 hover:text-blue-900 transition">
                             <i class="fas fa-graduation-cap text-xs text-blue-500"></i> Kelulusan &amp; SKL
                         </a>
