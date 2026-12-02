@@ -319,4 +319,23 @@ class CbtSystemTest extends TestCase
         $this->actingAs($ctx['student'], 'student')->get(route('student.cbt.index'))->assertOk()->assertSee('PAS Matematika Terpadu');
         $this->actingAs($ctx['student'], 'student')->get(route('cbt.portal'))->assertOk()->assertSee('PAS Matematika Terpadu');
     }
+
+    public function test_simulation_seeder_creates_ready_to_use_cbt_accounts_and_exam(): void
+    {
+        $this->seed(\Database\Seeders\CbtSimulationSeeder::class);
+
+        $this->assertDatabaseHas('operators', ['username' => 'simulasi_tu']);
+        $this->assertDatabaseHas('teachers', ['username' => 'simulasi_guru']);
+        $this->assertDatabaseHas('students', ['nis' => '990001']);
+        $this->assertDatabaseHas('cbt_exams', ['token' => 'SIMCBT', 'status' => 'active']);
+
+        $exam = CbtExam::where('token', 'SIMCBT')->firstOrFail();
+        $this->assertSame(5, $exam->questions()->count());
+
+        $this->post(route('cbt.enter'), [
+            'identity' => '990001',
+            'password' => 'simulasi123',
+            'token' => 'SIMCBT',
+        ])->assertRedirect(route('cbt.confirm', $exam));
+    }
 }
