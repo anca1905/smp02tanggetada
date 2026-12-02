@@ -11,8 +11,28 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <style>
-        body { font-family: 'Inter', sans-serif; user-select: none; }
-        textarea, input { user-select: text; }
+        html, body {
+            font-family: 'Inter', sans-serif;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+            -webkit-touch-callout: none;
+            overscroll-behavior: none;
+        }
+        textarea, input, select {
+            -webkit-user-select: text;
+            -moz-user-select: text;
+            user-select: text;
+        }
+        img {
+            pointer-events: none;
+            -webkit-user-drag: none;
+            user-drag: none;
+        }
+        @media print {
+            body { display: none !important; }
+        }
     </style>
 </head>
 <body class="bg-slate-100 text-slate-800 min-h-screen flex flex-col">
@@ -34,9 +54,9 @@
                     <button type="button" onclick="setFontScale('lg')" class="px-2.5 py-1.5 hover:bg-slate-100 cursor-pointer">A+</button>
                 </div>
 
-                <button type="button" onclick="toggleFullscreen()" title="Layar Penuh"
-                    class="hidden sm:inline-flex items-center px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer">
-                    <i class="fas fa-expand"></i>
+                <button type="button" onclick="enterFullscreenLock()" title="Mode Kunci Layar Aktif"
+                    class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-50 border border-emerald-200 text-xs font-semibold text-emerald-700 cursor-pointer">
+                    <i class="fas fa-shield-alt"></i> Layar Terkunci
                 </button>
 
                 <div class="px-3 py-1.5 rounded-xl bg-blue-900 text-white font-mono font-bold text-sm sm:text-base flex items-center gap-2">
@@ -46,6 +66,35 @@
             </div>
         </div>
     </header>
+
+    {{-- Fullscreen Required Lock Overlay --}}
+    <div id="fullscreenLockOverlay" class="hidden fixed inset-0 z-40 bg-slate-950/95 backdrop-blur-md items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-8 text-center space-y-4 shadow-2xl border border-slate-200">
+            <div class="w-16 h-16 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center mx-auto text-3xl">
+                <i class="fas fa-expand-arrows-alt"></i>
+            </div>
+            <h2 class="text-xl font-bold text-slate-900">Mode Kunci Layar Penuh Wajib Aktif</h2>
+            <p id="fullscreenLockDesc" class="text-sm text-slate-600">
+                Demi menjaga integritas ujian, layar soal dikunci dalam mode layar penuh (Fullscreen). Aktifkan layar penuh untuk menampilkan dan melanjutkan soal ujian.
+            </p>
+            <div id="fsGraceBadge" class="hidden px-3 py-1.5 rounded-lg bg-amber-50 border border-amber-200 text-amber-800 text-xs font-bold">
+                Kembali ke layar penuh dalam <span id="fsGraceSeconds">5</span> detik sebelum pelanggaran tercatat.
+            </div>
+            <button type="button" onclick="enterFullscreenLock()"
+                class="w-full py-3.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-bold text-sm shadow-lg cursor-pointer flex items-center justify-center gap-2">
+                <i class="fas fa-lock"></i> Aktifkan Layar Penuh &amp; Lanjutkan Ujian
+            </button>
+        </div>
+    </div>
+
+    {{-- Privacy Shield for PrintScreen --}}
+    <div id="privacyShield" class="hidden fixed inset-0 z-50 bg-slate-950 items-center justify-center p-6 text-center">
+        <div class="text-white space-y-2">
+            <i class="fas fa-eye-slash text-4xl text-amber-400"></i>
+            <p class="text-lg font-bold">Tangkapan Layar Tidak Diizinkan</p>
+            <p class="text-xs text-slate-300">Soal ujian dilindungi oleh sistem keamanan CBT.</p>
+        </div>
+    </div>
 
     {{-- Lock Overlay if locked --}}
     <div id="lockedOverlay" class="{{ $attempt->status === 'locked' ? 'flex' : 'hidden' }} fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-sm items-center justify-center p-4">
@@ -445,7 +494,13 @@
     function submitFinalExam() {
         if (isSubmitting || attemptStatus === 'locked') return;
         isSubmitting = true;
-        try { localStorage.removeItem(storageKey); } catch (e) {}
+        window.onbeforeunload = null;
+        try {
+            if (document.fullscreenElement) {
+                document.exitFullscreen?.().catch(() => {});
+            }
+            localStorage.removeItem(storageKey);
+        } catch (e) {}
         document.getElementById('submitAnswersInput').value = JSON.stringify(answers);
         document.getElementById('submitRemainingInput').value = remainingSeconds;
         document.getElementById('submitExamForm').submit();
@@ -488,21 +543,234 @@
 
     setInterval(() => syncServer(false), 30000);
 
-    // Anti-cheat tab switch detection
-    document.addEventListener('visibilitychange', () => {
-        if (document.hidden && maxTabViolations > 0 && attemptStatus === 'in_progress' && !isSubmitting) {
-            tabViolations++;
-            saveLocal();
-            syncServer(true);
-            if (tabViolations < maxTabViolations) {
-                Swal.fire({
-                    icon: 'warning',
-                    title: 'Peringatan Pengawas!',
-                    text: `Anda terdeteksi meninggalkan halaman ujian (${tabViolations}/${maxTabViolations}). Jika mencapai ${maxTabViolations}x, ujian otomatis terkunci.`,
-                    confirmButtonColor: '#d97706'
-                });
-            }
+    // ========================================================================
+    // Strict Screen Lock (Fullscreen Guard), Back Trap, Anti-Copy & Anti-Leave
+    // ========================================================================
+    let fsGraceTimer = null;
+    let fsGraceCountdown = 0;
+    let fullscreenTransitionUntil = 0;
+    let lastEditableFocusAt = 0;
+
+    function isEditableElement(el) {
+        if (!el) return false;
+        const tag = (el.tagName || '').toUpperCase();
+        return tag === 'TEXTAREA' || tag === 'INPUT' || tag === 'SELECT';
+    }
+
+    function supportsFullscreenLock() {
+        if (/iPhone|iPod/i.test(navigator.userAgent)) return false;
+        const el = document.documentElement;
+        return typeof el.requestFullscreen === 'function' || typeof el.webkitRequestFullscreen === 'function';
+    }
+
+    function showGuardToast(message) {
+        Swal.fire({
+            toast: true,
+            position: 'top',
+            icon: 'warning',
+            title: message,
+            showConfirmButton: false,
+            timer: 2600
+        });
+    }
+
+    function recordViolation(reasonText) {
+        if (maxTabViolations <= 0 || attemptStatus !== 'in_progress' || isSubmitting) return;
+        tabViolations++;
+        saveLocal();
+        syncServer(true);
+
+        if (tabViolations >= maxTabViolations) {
+            attemptStatus = 'locked';
+            document.getElementById('fullscreenLockOverlay').classList.add('hidden');
+            document.getElementById('fullscreenLockOverlay').classList.remove('flex');
+            document.getElementById('lockedOverlay').classList.remove('hidden');
+            document.getElementById('lockedOverlay').classList.add('flex');
+        } else {
+            Swal.fire({
+                icon: 'warning',
+                title: 'Peringatan Kunci Layar!',
+                text: `${reasonText} (${tabViolations}/${maxTabViolations}). Jika mencapai ${maxTabViolations}x, ujian otomatis terkunci.`,
+                confirmButtonColor: '#d97706'
+            });
         }
+    }
+
+    function clearFsGraceTimer() {
+        if (fsGraceTimer) {
+            clearInterval(fsGraceTimer);
+            fsGraceTimer = null;
+        }
+        document.getElementById('fsGraceBadge').classList.add('hidden');
+    }
+
+    function updateFullscreenOverlayState() {
+        if (!supportsFullscreenLock() || attemptStatus !== 'in_progress' || isSubmitting) return;
+        const inFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+        const fsOverlay = document.getElementById('fullscreenLockOverlay');
+
+        if (inFs) {
+            clearFsGraceTimer();
+            fsOverlay.classList.add('hidden');
+            fsOverlay.classList.remove('flex');
+        } else {
+            fsOverlay.classList.remove('hidden');
+            fsOverlay.classList.add('flex');
+        }
+    }
+
+    async function enterFullscreenLock() {
+        fullscreenTransitionUntil = Date.now() + 2000;
+        const el = document.documentElement;
+        try {
+            if (typeof el.requestFullscreen === 'function') {
+                await el.requestFullscreen();
+            } else if (typeof el.webkitRequestFullscreen === 'function') {
+                el.webkitRequestFullscreen();
+            }
+        } catch (e) {}
+        updateFullscreenOverlayState();
+    }
+
+    if (supportsFullscreenLock() && attemptStatus === 'in_progress') {
+        updateFullscreenOverlayState();
+
+        const handleFsChange = () => {
+            fullscreenTransitionUntil = Date.now() + 1800;
+            const inFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+            updateFullscreenOverlayState();
+
+            if (!inFs && attemptStatus === 'in_progress' && !isSubmitting) {
+                clearFsGraceTimer();
+                fsGraceCountdown = 5;
+                document.getElementById('fsGraceSeconds').innerText = fsGraceCountdown;
+                document.getElementById('fsGraceBadge').classList.remove('hidden');
+
+                fsGraceTimer = setInterval(() => {
+                    if (Boolean(document.fullscreenElement || document.webkitFullscreenElement) || attemptStatus !== 'in_progress') {
+                        clearFsGraceTimer();
+                        return;
+                    }
+                    fsGraceCountdown--;
+                    document.getElementById('fsGraceSeconds').innerText = Math.max(0, fsGraceCountdown);
+                    if (fsGraceCountdown <= 0) {
+                        clearFsGraceTimer();
+                        recordViolation('Anda keluar dari mode layar penuh');
+                    }
+                }, 1000);
+            }
+        };
+
+        document.addEventListener('fullscreenchange', handleFsChange);
+        document.addEventListener('webkitfullscreenchange', handleFsChange);
+    }
+
+    // Keep mobile screen awake during exam
+    (async function initWakeLock() {
+        try {
+            if (navigator.wakeLock && attemptStatus === 'in_progress') {
+                await navigator.wakeLock.request('screen');
+            }
+        } catch (e) {}
+    })();
+
+    // Trap browser Back button & confirm before leaving/closing tab
+    window.history.pushState({ cbtExamLock: true }, '', window.location.href);
+    window.addEventListener('popstate', () => {
+        if (attemptStatus === 'in_progress' && !isSubmitting) {
+            window.history.pushState({ cbtExamLock: true }, '', window.location.href);
+            showGuardToast('Tombol Kembali dikunci selama ujian berlangsung.');
+        }
+    });
+
+    window.onbeforeunload = function (e) {
+        if (attemptStatus === 'in_progress' && !isSubmitting) {
+            e.preventDefault();
+            e.returnValue = 'Ujian masih berlangsung. Jangan keluar sebelum menekan Selesai & Kumpul.';
+            return e.returnValue;
+        }
+    };
+
+    // Block right-click, text selection, drag, copy, cut, DevTools, Print, Screenshot key
+    document.addEventListener('contextmenu', (e) => e.preventDefault());
+    document.addEventListener('dragstart', (e) => e.preventDefault());
+    document.addEventListener('selectstart', (e) => {
+        if (!isEditableElement(e.target)) {
+            e.preventDefault();
+        }
+    });
+
+    ['copy', 'cut'].forEach((evt) => {
+        document.addEventListener(evt, (e) => {
+            if (!isEditableElement(document.activeElement)) {
+                e.preventDefault();
+                showGuardToast('Menyalin soal tidak diperbolehkan selama ujian.');
+            }
+        });
+    });
+
+    document.addEventListener('focusin', (e) => {
+        if (isEditableElement(e.target)) {
+            lastEditableFocusAt = Date.now();
+        }
+    });
+
+    document.addEventListener('keydown', (e) => {
+        const key = (e.key || '').toLowerCase();
+        const mod = e.ctrlKey || e.metaKey;
+        const inEditable = isEditableElement(document.activeElement);
+
+        if (e.key === 'F12' || (mod && e.shiftKey && ['i', 'j', 'c', 'k'].includes(key))) {
+            e.preventDefault();
+            showGuardToast('Inspect Element dinonaktifkan selama ujian.');
+            return;
+        }
+
+        if (mod && ['u', 'p', 's'].includes(key)) {
+            e.preventDefault();
+            showGuardToast('Cetak dan simpan halaman dinonaktifkan selama ujian.');
+            return;
+        }
+
+        if (mod && ['c', 'x', 'a'].includes(key) && !inEditable) {
+            e.preventDefault();
+            showGuardToast('Menyalin teks soal dinonaktifkan selama ujian.');
+            return;
+        }
+
+        if (e.key === 'PrintScreen') {
+            e.preventDefault();
+            const shield = document.getElementById('privacyShield');
+            shield.classList.remove('hidden');
+            shield.classList.add('flex');
+            try { navigator.clipboard?.writeText(''); } catch (err) {}
+            setTimeout(() => {
+                shield.classList.add('hidden');
+                shield.classList.remove('flex');
+            }, 1800);
+        }
+    });
+
+    // Detect tab/app switch & sustained window blur
+    document.addEventListener('visibilitychange', () => {
+        if (document.hidden && Date.now() > fullscreenTransitionUntil) {
+            recordViolation('Anda terdeteksi meninggalkan halaman ujian');
+        }
+    });
+
+    let blurTimer = null;
+    window.addEventListener('blur', () => {
+        if (Date.now() <= fullscreenTransitionUntil || Date.now() - lastEditableFocusAt < 1500) return;
+        clearTimeout(blurTimer);
+        blurTimer = setTimeout(() => {
+            if (!document.hasFocus() && !isEditableElement(document.activeElement)) {
+                recordViolation('Jendela ujian kehilangan fokus');
+            }
+        }, 2000);
+    });
+
+    window.addEventListener('focus', () => {
+        clearTimeout(blurTimer);
     });
 
     renderQuestion();

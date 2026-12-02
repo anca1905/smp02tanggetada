@@ -244,10 +244,18 @@ class CbtSystemTest extends TestCase
             'token' => 'mat99a',
         ])->assertRedirect(route('cbt.confirm', $exam));
 
-        // 2. Start exam & view workspace
+        // 2. Start exam & view workspace (verify strict screen-lock & anti-copy protections)
         $this->actingAs($ctx['student'], 'student')
             ->post(route('cbt.start', $exam))
             ->assertRedirect(route('cbt.work', $exam));
+
+        $this->actingAs($ctx['student'], 'student')
+            ->get(route('cbt.work', $exam))
+            ->assertOk()
+            ->assertSee('fullscreenLockOverlay')
+            ->assertSee('privacyShield')
+            ->assertSee('user-select: none')
+            ->assertSee('@media print');
 
         $attempt = CbtAttempt::firstOrFail();
 

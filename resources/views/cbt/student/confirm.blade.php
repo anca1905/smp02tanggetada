@@ -78,18 +78,19 @@
 
             <div class="rounded-xl bg-amber-50 border border-amber-200 p-4 text-xs text-amber-900 space-y-1.5">
                 <div class="font-bold flex items-center gap-2">
-                    <i class="fas fa-shield-alt text-amber-600"></i> Tata Tertib &amp; Keamanan Ujian
+                    <i class="fas fa-shield-alt text-amber-600"></i> Mode Kunci Layar &amp; Keamanan Ujian
                 </div>
                 <ul class="list-disc list-inside space-y-1">
-                    <li>Waktu mulai berjalan saat tombol <strong>Mulai Kerjakan Ujian</strong> ditekan.</li>
-                    <li>Jawaban Anda tersimpan otomatis setiap perubahan dan disinkronkan ke server.</li>
+                    <li>Ujian berjalan dalam <strong>Mode Kunci Layar Penuh (Fullscreen)</strong>; Anda tidak dapat keluar halaman sebelum ujian selesai.</li>
+                    <li>Fitur <strong>salin teks (copy), klik kanan, cetak halaman, dan tombol kembali</strong> dinonaktifkan selama ujian berlangsung.</li>
+                    <li>Waktu mulai berjalan saat tombol <strong>Mulai Kerjakan Ujian</strong> ditekan; jawaban tersimpan otomatis ke server.</li>
                     @if ($exam->max_tab_violations > 0)
-                        <li>Dilarang berpindah tab/aplikasi selama ujian berlangsung (batas maksimal <strong>{{ $exam->max_tab_violations }}x</strong> sebelum dikunci otomatis).</li>
+                        <li>Dilarang berpindah tab/aplikasi atau keluar dari layar penuh (batas maksimal <strong>{{ $exam->max_tab_violations }}x</strong> sebelum dikunci otomatis oleh pengawas).</li>
                     @endif
                 </ul>
             </div>
 
-            <form method="POST" action="{{ route('cbt.start', $exam) }}" class="flex flex-col sm:flex-row justify-end gap-3 pt-2">
+            <form method="POST" action="{{ route('cbt.start', $exam) }}" onsubmit="enterExamFullscreen()" class="flex flex-col sm:flex-row justify-end gap-3 pt-2">
                 @csrf
                 <a href="{{ route('cbt.portal') }}" class="px-5 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold text-center">
                     Batal
@@ -102,5 +103,21 @@
             </form>
         </div>
     </main>
+
+    <script>
+        function enterExamFullscreen() {
+            try {
+                if (/iPhone|iPod/i.test(navigator.userAgent)) return;
+                const el = document.documentElement;
+                if (!document.fullscreenElement) {
+                    if (typeof el.requestFullscreen === 'function') {
+                        el.requestFullscreen().catch(() => {});
+                    } else if (typeof el.webkitRequestFullscreen === 'function') {
+                        el.webkitRequestFullscreen();
+                    }
+                }
+            } catch (e) {}
+        }
+    </script>
 </body>
 </html>
