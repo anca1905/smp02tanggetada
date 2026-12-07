@@ -52,16 +52,16 @@ class CheckServiceSuspension
         }
 
         return response()->view('billing.suspended', [
-            'invoiceNumber' => 'INV-2026/XI-SIMS/001',
+            'invoiceNumber' => 'INV/SIMS/2026/XII/003',
             'contractNumber' => '01/SPK-SIMS/SMPN2/2026',
-            'dueDate' => '05 November 2026',
+            'dueDate' => '05 Desember 2026',
             'bankName' => 'SeaBank',
             'accountNumber' => '901376460015',
             'accountName' => 'Muh Arsyad Ramsi',
             'nominal' => 'Rp 400.000,-',
             'whatsapp' => '082291700778',
-            'whatsappUrl' => 'https://wa.me/6282291700778?text='.urlencode('Halo Pengembang SIMS (Skillance Cloud), kami dari SMPN 2 Tanggetada ingin melakukan konfirmasi penyelesaian pembayaran tagihan operasional sistem (INV-2026/XI-SIMS/001).'),
-            'invoiceUrl' => url('/dokumen/invoice-smp2-tanggetada.html'),
+            'whatsappUrl' => 'https://wa.me/6282291700778?text='.urlencode('Halo Pengembang SIMS (Skillance Cloud), kami dari SMPN 2 Tanggetada ingin melakukan konfirmasi penyelesaian pembayaran tagihan operasional sistem bulan ke-3 (INV/SIMS/2026/XII/003).'),
+            'invoiceUrl' => url('/dokumen/invoice-bulan-3.html'),
         ], 503);
     }
 

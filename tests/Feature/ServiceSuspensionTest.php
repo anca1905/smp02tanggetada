@@ -25,8 +25,8 @@ class ServiceSuspensionTest extends TestCase
 
         $response->assertStatus(503);
         $response->assertSee('LAYANAN SISTEM DITANGGUHKAN SEMENTARA');
-        $response->assertSee('INV-2026/XI-SIMS/001');
-        $response->assertSee('05 November 2026');
+        $response->assertSee('INV/SIMS/2026/XII/003');
+        $response->assertSee('05 Desember 2026');
         $response->assertSee('SeaBank');
         $response->assertSee('901376460015');
         $response->assertSee('Muh Arsyad Ramsi');
@@ -79,7 +79,7 @@ class ServiceSuspensionTest extends TestCase
         Setting::updateOrCreate(['key' => 'billing_suspended'], ['value' => '1']);
         config(['app.billing_suspended' => true]);
 
-        $response = $this->get('/dokumen/invoice-smp2-tanggetada.html');
+        $response = $this->get('/dokumen/invoice-bulan-3.html');
 
         $response->assertStatus(200);
         $this->assertFileExists($response->getFile()->getPathname());
