@@ -32,11 +32,11 @@ class DokumenAccessTest extends TestCase
         $this->assertStringContainsString('INV/SIMS/2027/I/004', $content);
         $this->assertStringContainsString('Rp 500.000', $content);
         $this->assertStringContainsString('Lima Ratus Ribu Rupiah', $content);
-        $this->assertStringContainsString('assets/logo-skillance.jpg', $content);
-        $this->assertStringContainsString('assets/stempel-skillance.png', $content);
+        $this->assertStringContainsString('data:image/jpeg;base64,', $content);
+        $this->assertStringContainsString('data:image/png;base64,', $content);
 
-        $this->get('/dokumen/assets/logo-skillance.jpg')->assertStatus(200);
-        $this->get('/dokumen/assets/stempel-skillance.png')->assertStatus(200);
+        $this->assertFileExists(public_path('images/skillance/logo-skillance.jpg'));
+        $this->assertFileExists(public_path('images/skillance/stempel-skillance.png'));
     }
 
     /**
