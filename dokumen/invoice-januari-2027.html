@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invoice Pembayaran SIMS Januari 2027 - SMP Negeri 2 Tanggetada (Format A4)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0f172a;
+            --primary-light: #1e293b;
+            --accent: #2563eb;
+            --accent-soft: #eff6ff;
+            --success: #16a34a;
+            --success-soft: #dcfce7;
+            --warning: #d97706;
+            --warning-soft: #fef3c7;
+            --text-dark: #0f172a;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --bg-page: #f8fafc;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-dark);
+            line-height: 1.45;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+            padding: 20px 0 60px;
+        }
+
+        /* Top Action Bar (Screen Only) */
+        .action-bar {
+            width: 210mm;
+            max-width: calc(100vw - 32px);
+            margin: 0 auto 16px;
+            padding: 12px 18px;
+            background: #ffffff;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            border: 1px solid var(--border-color);
+        }
+
+        .action-bar .info-tip {
+            font-size: 12.5px;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .action-bar .info-tip strong {
+            color: var(--accent);
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            font-family: inherit;
+            font-size: 12.5px;
+            font-weight: 600;
+            padding: 8px 14px;
+            border-radius: 7px;
+            cursor: pointer;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+            box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);
+        }
+
+        .btn-primary:hover {
+            background: #1d4ed8;
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: #f1f5f9;
+            color: var(--primary-light);
+            border: 1px solid #cbd5e1;
+        }
+
+        .btn-secondary:hover {
+            background: #e2e8f0;
+        }
+
+        /* STRICT A4 DIMENSIONS (210mm x 297mm) */
+        .invoice-canvas {
+            width: 210mm;
+            min-height: 297mm;
+            max-height: 297mm;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 12mm 15mm;
+            border-radius: 6px;
+            box-shadow: 0 4px 20px rgba(15, 23, 42, 0.08);
+            position: relative;
+            box-sizing: border-box;
+            border: 1px solid #edf2f7;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        /* Decorative top accent */
+        .invoice-canvas::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #0f172a, #2563eb, #f59e0b);
+        }
+
+        /* Header Section */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #f1f5f9;
+            padding-bottom: 12px;
+            margin-bottom: 12px;
+            gap: 16px;
+        }
+
+        .brand-block {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 4px;
+        }
+
+        .brand-logo-img {
+            height: 36px;
+            width: auto;
+            object-fit: contain;
+            display: block;
+        }
+
+        .brand-sub {
+            font-size: 10.5px;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .invoice-title-block {
+            text-align: right;
+        }
+
+        .invoice-title-block h1 {
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
+
+        .badge-status {
+            display: inline-block;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            padding: 3px 10px;
+            border-radius: 999px;
+            background: var(--warning-soft);
+            color: var(--warning);
+            border: 1px solid #fde68a;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .badge-status.paid {
+            background: var(--success-soft);
+            color: var(--success);
+            border-color: #bbf7d0;
+        }
+
+        /* Invoice Meta & Client Grid */
+        .meta-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 16px;
+            margin-bottom: 12px;
+        }
+
+        .info-card {
+            background: #f8fafc;
+            border: 1px solid #f1f5f9;
+            border-radius: 8px;
+            padding: 10px 14px;
+        }
+
+        .info-card-label {
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .info-card-name {
+            font-size: 13.5px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 2px;
+        }
+
+        .info-card-detail {
+            font-size: 11px;
+            color: #475569;
+            line-height: 1.45;
+        }
+
+        .meta-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 11px;
+        }
+
+        .meta-table tr td {
+            padding: 2.5px 0;
+        }
+
+        .meta-table tr td:first-child {
+            color: var(--text-muted);
+            font-weight: 500;
+            width: 46%;
+        }
+
+        .meta-table tr td:last-child {
+            color: var(--primary);
+            font-weight: 700;
+            text-align: right;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Items Table */
+        .items-section {
+            margin-bottom: 10px;
+        }
+
+        .items-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 11px;
+        }
+
+        .items-table thead tr {
+            background: #f1f5f9;
+            color: #334155;
+            text-align: left;
+            font-weight: 700;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .items-table th {
+            padding: 7px 10px;
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .items-table th:first-child {
+            border-radius: 6px 0 0 6px;
+            width: 5%;
+            text-align: center;
+        }
+
+        .items-table th:last-child {
+            border-radius: 0 6px 6px 0;
+            text-align: right;
+        }
+
+        .items-table td {
+            padding: 7px 10px;
+            border-bottom: 1px solid #f1f5f9;
+            vertical-align: top;
+        }
+
+        .items-table td:first-child {
+            text-align: center;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .items-table td:last-child {
+            text-align: right;
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .item-name {
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 1px;
+            font-size: 11.5px;
+        }
+
+        .item-desc {
+            font-size: 10px;
+            color: var(--text-muted);
+            line-height: 1.35;
+        }
+
+        /* Summary Total */
+        .summary-wrapper {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 10px;
+        }
+
+        .summary-box {
+            width: 300px;
+            background: #f8fafc;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 8px 14px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            color: #475569;
+            margin-bottom: 4px;
+        }
+
+        .summary-row.total {
+            margin-top: 6px;
+            padding-top: 6px;
+            border-top: 1.5px dashed #cbd5e1;
+            font-size: 13.5px;
+            font-weight: 800;
+            color: var(--accent);
+        }
+
+        .summary-row.total .amount {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 15px;
+        }
+
+        .terbilang-box {
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            border-radius: 6px;
+            padding: 6px 12px;
+            font-size: 10.5px;
+            color: #1e40af;
+            margin-bottom: 10px;
+            font-style: italic;
+        }
+
+        .terbilang-box strong {
+            font-style: normal;
+            color: #1e3a8a;
+        }
+
+        /* Payment Details & Notes */
+        .bottom-grid {
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            gap: 14px;
+            margin-bottom: 10px;
+        }
+
+        .bank-card {
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 8px 12px;
+            background: #ffffff;
+        }
+
+        .bank-card h4 {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+            font-weight: 700;
+        }
+
+        .bank-info-item {
+            font-size: 10.5px;
+            margin-bottom: 3px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .bank-info-item span:first-child {
+            color: var(--text-muted);
+        }
+
+        .bank-info-item span:last-child {
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .bank-acc-no {
+            font-family: 'JetBrains Mono', monospace;
+            letter-spacing: 0.4px;
+            color: var(--accent) !important;
+            font-size: 11.5px;
+        }
+
+        .notes-card {
+            border: 1px solid #f1f5f9;
+            background: #fafaf9;
+            border-radius: 8px;
+            padding: 8px 12px;
+            font-size: 9.8px;
+            color: #57534e;
+            line-height: 1.4;
+        }
+
+        .notes-card h4 {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #78716c;
+            margin-bottom: 4px;
+            font-weight: 700;
+        }
+
+        .notes-card ul {
+            padding-left: 14px;
+        }
+
+        .notes-card li {
+            margin-bottom: 2px;
+        }
+
+        /* Signatures */
+        .signatures {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            padding-top: 6px;
+        }
+
+        .sig-block {
+            text-align: center;
+            font-size: 10.5px;
+            position: relative;
+        }
+
+        .sig-role {
+            font-size: 10px;
+            color: var(--text-muted);
+            margin-bottom: 2px;
+        }
+
+        .sig-org {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 10.5px;
+        }
+
+        .sig-space {
+            height: 54px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .sig-stamp {
+            position: absolute;
+            width: 86px;
+            height: 86px;
+            object-fit: contain;
+            top: 50%;
+            left: 50%;
+            transform: translate(-65%, -45%) rotate(-6deg);
+            opacity: 0.92;
+            pointer-events: none;
+            user-select: none;
+            z-index: 2;
+        }
+
+        .sig-stamp.hidden {
+            display: none;
+        }
+
+        .sig-name {
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: underline;
+            font-size: 11px;
+            position: relative;
+            z-index: 3;
+        }
+
+        .sig-id {
+            font-size: 9.5px;
+            color: var(--text-muted);
+            margin-top: 1px;
+            position: relative;
+            z-index: 3;
+        }
+
+        /* Editable helper */
+        [contenteditable="true"] {
+            outline: none;
+            transition: background 0.15s;
+            border-radius: 3px;
+            padding: 1px 2px;
+        }
+
+        [contenteditable="true"]:hover {
+            background: rgba(37, 99, 235, 0.08);
+            box-shadow: 0 0 0 1px rgba(37, 99, 235, 0.25);
+        }
+
+        [contenteditable="true"]:focus {
+            background: rgba(37, 99, 235, 0.12);
+            box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.4);
+        }
+
+        /* STRICT A4 PRINT SETTINGS (1 HALAMAN PAS TANPA TERPOTONG) */
+        @page {
+            size: A4 portrait;
+            margin: 0;
+        }
+
+        @media print {
+            html, body {
+                width: 210mm !important;
+                height: 297mm !important;
+                max-height: 297mm !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                background: white !important;
+                overflow: hidden !important;
+            }
+
+            .action-bar {
+                display: none !important;
+            }
+
+            .invoice-canvas {
+                width: 210mm !important;
+                height: 297mm !important;
+                max-height: 297mm !important;
+                padding: 10mm 14mm !important;
+                margin: 0 !important;
+                box-sizing: border-box !important;
+                border: none !important;
+                box-shadow: none !important;
+                border-radius: 0 !important;
+                overflow: hidden !important;
+                display: flex !important;
+                flex-direction: column !important;
+                justify-content: space-between !important;
+                page-break-after: avoid !important;
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+            }
+
+            .invoice-canvas::before {
+                display: none !important;
+            }
+
+            [contenteditable="true"]:hover,
+            [contenteditable="true"]:focus {
+                background: transparent !important;
+                box-shadow: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Bar Aksi (Hanya muncul di layar browser, tidak ikut dicetak) -->
+    <div class="action-bar">
+        <div class="info-tip">
+            💡 <span>Tip: <strong>Invoice Bulan 1 (Januari 2027) — Format A4 1 Lembar</strong>. Semua teks bisa diklik & diedit.</span>
+        </div>
+        <div class="action-buttons">
+            <a href="berkas-smp2-tanggetada.html" class="btn btn-secondary">
+                📂 Kembali
+            </a>
+            <button class="btn btn-secondary" onclick="toggleStatus()">
+                🔄 Status: Lunas / Menunggu
+            </button>
+            <button class="btn btn-secondary" onclick="toggleStamp()">
+                🔖 Stempel: Tampil / Sembunyi
+            </button>
+            <button class="btn btn-primary" onclick="window.print()">
+                🖨️ Cetak / Simpan PDF (A4)
+            </button>
+        </div>
+    </div>
+
+    <!-- Lembar Invoice (A4 Presisi 1 Halaman) -->
+    <div class="invoice-canvas">
+        <div>
+            <!-- Header -->
+            <header class="header">
+                <div class="brand-block">
+                    <img src="assets/logo-skillance.jpg" alt="Logo Skillance Digital Indonesia" class="brand-logo-img">
+                    <div class="brand-sub" contenteditable="true">Sistem Informasi Manajemen Sekolah (SIMS) Terintegrasi &bull; Kolaka, Sulawesi Tenggara</div>
+                </div>
+                <div class="invoice-title-block">
+                    <h1>INVOICE</h1>
+                    <div id="statusBadge" class="badge-status" onclick="toggleStatus()" title="Klik untuk ubah status">
+                        MENUNGGU PEMBAYARAN
+                    </div>
+                </div>
+            </header>
+
+            <!-- Meta & Client Info -->
+            <section class="meta-grid">
+                <div class="info-card">
+                    <div class="info-card-label">Tagihan Ditujukan Kepada:</div>
+                    <div class="info-card-name" contenteditable="true">SMP Negeri 2 Tanggetada</div>
+                    <div class="info-card-detail">
+                        <div contenteditable="true"><strong>Yth. Ir. Iwan Taufik</strong> (Kepala Sekolah)</div>
+                        <div contenteditable="true">Kec. Tanggetada, Kab. Kolaka, Sulawesi Tenggara</div>
+                        <div contenteditable="true">Domain: <code>https://smpn2tanggetada.sch.id</code></div>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-card-label">Detail Dokumen:</div>
+                    <table class="meta-table">
+                        <tr>
+                            <td>No. Invoice:</td>
+                            <td contenteditable="true">INV/SIMS/2027/I/004</td>
+                        </tr>
+                        <tr>
+                            <td>Tanggal Terbit:</td>
+                            <td contenteditable="true">01 Januari 2027</td>
+                        </tr>
+                        <tr>
+                            <td>Jatuh Tempo:</td>
+                            <td contenteditable="true">05 Januari 2027</td>
+                        </tr>
+                        <tr>
+                            <td>Periode Tagihan:</td>
+                            <td contenteditable="true">Januari 2027 (Bln 1 / Ke-4)</td>
+                        </tr>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Table of Items -->
+            <section class="items-section">
+                <table class="items-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Deskripsi Layanan &amp; Operasional</th>
+                            <th style="width: 15%; text-align: center;">Durasi</th>
+                            <th style="width: 25%;">Subtotal (Rp)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>
+                                <div class="item-name" contenteditable="true">Langganan Layanan SIMS &amp; Modul CBT Online (Cloud SaaS)</div>
+                                <div class="item-desc" contenteditable="true">
+                                    Biaya sewa dedicated cloud server, database MySQL, portal web (Admin TU, Kepala Sekolah, Guru, Siswa), modul ujian CBT online anti-curang, dan API aplikasi mobile.
+                                </div>
+                            </td>
+                            <td style="text-align: center;" contenteditable="true">1 Bulan</td>
+                            <td contenteditable="true">300.000</td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>
+                                <div class="item-name" contenteditable="true">Pemeliharaan Sistem, Backup Otomatis &amp; Keamanan Server</div>
+                                <div class="item-desc" contenteditable="true">
+                                    Pemantauan uptime server 24/7, pencadangan (backup) otomatis harian basis data sekolah, pembaruan sertifikat SSL HTTPS, dan proteksi keamanan sistem.
+                                </div>
+                            </td>
+                            <td style="text-align: center;" contenteditable="true">1 Bulan</td>
+                            <td contenteditable="true">125.000</td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td>
+                                <div class="item-name" contenteditable="true">Pendampingan Teknis &amp; Pembaruan Fitur (Technical Support)</div>
+                                <div class="item-desc" contenteditable="true">
+                                    Bantuan teknis prioritas via WhatsApp/Telepon untuk operator TU, proktor CBT, dan dewan guru, serta optimasi dan pembaruan fitur berkala.
+                                </div>
+                            </td>
+                            <td style="text-align: center;" contenteditable="true">1 Bulan</td>
+                            <td contenteditable="true">75.000</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Total Calculation -->
+            <div class="summary-wrapper">
+                <div class="summary-box">
+                    <div class="summary-row">
+                        <span>Subtotal Layanan</span>
+                        <span contenteditable="true">Rp 500.000</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Setup &amp; Domain .sch.id</span>
+                        <span style="color: var(--success); font-weight: 600;" contenteditable="true">LUNAS (Okt 2026)</span>
+                    </div>
+                    <div class="summary-row total">
+                        <span>Total Tagihan</span>
+                        <span class="amount" contenteditable="true">Rp 500.000</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Terbilang -->
+            <div class="terbilang-box">
+                <strong>Terbilang:</strong> <span contenteditable="true">"Lima Ratus Ribu Rupiah"</span>
+            </div>
+
+            <!-- Payment Instructions & Notes -->
+            <section class="bottom-grid">
+                <div class="bank-card">
+                    <h4>Instruksi Pembayaran Transfer Bank:</h4>
+                    <div class="bank-info-item">
+                        <span>Nama Bank:</span>
+                        <span contenteditable="true">SeaBank</span>
+                    </div>
+                    <div class="bank-info-item">
+                        <span>Nomor Rekening:</span>
+                        <span class="bank-acc-no" contenteditable="true">901376460015</span>
+                    </div>
+                    <div class="bank-info-item">
+                        <span>Atas Nama:</span>
+                        <span contenteditable="true">Muh Arsyad Ramsi</span>
+                    </div>
+                    <div class="bank-info-item" style="margin-top: 4px; padding-top: 4px; border-top: 1px dashed #e2e8f0;">
+                        <span>Berita Transfer:</span>
+                        <span style="font-size: 10px; color: #475569;" contenteditable="true">SIMS SMPN 2 Jan 2027</span>
+                    </div>
+                </div>
+
+                <div class="notes-card">
+                    <h4>Catatan &amp; Ketentuan:</h4>
+                    <ul>
+                        <li contenteditable="true">Tarif layanan SIMS periode tahun 2027 disesuaikan menjadi Rp 500.000/bulan (termasuk peningkatan kapasitas server &amp; modul CBT).</li>
+                        <li contenteditable="true">Invoice ini sah sebagai bukti tagihan operasional &amp; pemeliharaan sistem untuk keperluan SPJ/LPJ (BOS/BOP).</li>
+                        <li contenteditable="true">Konfirmasi pembayaran dapat dikirimkan via WhatsApp resmi Skillance Digital Indonesia (0822-9170-0778).</li>
+                    </ul>
+                </div>
+            </section>
+        </div>
+
+        <!-- Signatures (Di bagian paling bawah halaman) -->
+        <footer class="signatures">
+            <div class="sig-block">
+                <div class="sig-role">Penerima Manfaat / Pengesahan:</div>
+                <div class="sig-org" contenteditable="true">Kepala SMP Negeri 2 Tanggetada</div>
+                <div class="sig-space"></div>
+                <div class="sig-name" contenteditable="true">Ir. Iwan Taufik</div>
+                <div class="sig-id" contenteditable="true">Kepala Sekolah</div>
+            </div>
+
+            <div class="sig-block">
+                <div class="sig-role">Hormat Kami,</div>
+                <div class="sig-org" contenteditable="true">Skillance Digital Indonesia</div>
+                <div class="sig-space">
+                    <img id="officialStamp" src="assets/stempel-skillance.png" alt="Stempel Resmi Skillance Digital Indonesia" class="sig-stamp">
+                </div>
+                <div class="sig-name" contenteditable="true">Muh Arsyad Ramsi</div>
+                <div class="sig-id" contenteditable="true">Direktur Utama</div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        function toggleStatus() {
+            const badge = document.getElementById('statusBadge');
+            if (badge.classList.contains('paid')) {
+                badge.classList.remove('paid');
+                badge.innerText = 'MENUNGGU PEMBAYARAN';
+            } else {
+                badge.classList.add('paid');
+                badge.innerText = 'LUNAS / TERBAYAR';
+            }
+        }
+
+        function toggleStamp() {
+            const stamp = document.getElementById('officialStamp');
+            stamp.classList.toggle('hidden');
+        }
+    </script>
+</body>
+</html>

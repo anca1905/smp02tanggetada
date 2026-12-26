@@ -17,6 +17,26 @@ class DokumenAccessTest extends TestCase
         $content = file_get_contents($response->getFile()->getPathname());
         $this->assertStringContainsString('SMP Negeri 2 Tanggetada', $content);
         $this->assertStringContainsString('penawaran-sims-enterprise-pro.html', $content);
+        $this->assertStringContainsString('invoice-januari-2027.html', $content);
+    }
+
+    /**
+     * Test accessing the Januari 2027 (500k) invoice and its brand assets.
+     */
+    public function test_can_access_invoice_januari_2027_and_assets(): void
+    {
+        $response = $this->get('/dokumen/invoice-januari-2027.html');
+
+        $response->assertStatus(200);
+        $content = file_get_contents($response->getFile()->getPathname());
+        $this->assertStringContainsString('INV/SIMS/2027/I/004', $content);
+        $this->assertStringContainsString('Rp 500.000', $content);
+        $this->assertStringContainsString('Lima Ratus Ribu Rupiah', $content);
+        $this->assertStringContainsString('assets/logo-skillance.jpg', $content);
+        $this->assertStringContainsString('assets/stempel-skillance.png', $content);
+
+        $this->get('/dokumen/assets/logo-skillance.jpg')->assertStatus(200);
+        $this->get('/dokumen/assets/stempel-skillance.png')->assertStatus(200);
     }
 
     /**
