@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pemberitahuan Penangguhan Layanan SIMS - SMP Negeri 2 Tanggetada</title>
+    <title>Pemeliharaan Sistem (Maintenance) - SMP Negeri 2 Tanggetada</title>
     @include('partials.favicon')
     <meta name="robots" content="noindex, nofollow, noarchive">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,14 +14,17 @@
             --bg-body: #f8fafc;
             --card-bg: #ffffff;
             --card-border: #e2e8f0;
-            --danger-primary: #dc2626;
-            --danger-soft: #fef2f2;
-            --danger-border: #fecaca;
-            --warning: #f59e0b;
-            --accent: #2563eb;
+            --primary: #1d4ed8;
+            --primary-dark: #1e3a8a;
+            --primary-soft: #eff6ff;
+            --primary-border: #bfdbfe;
+            --accent: #0284c7;
+            --warning-soft: #fffbeb;
+            --warning-border: #fde68a;
+            --warning-text: #92400e;
             --text-main: #0f172a;
             --text-muted: #64748b;
-            --text-light: #334155;
+            --text-body: #334155;
         }
 
         * {
@@ -40,38 +43,39 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 30px 16px;
-            line-height: 1.55;
+            padding: 32px 16px;
+            line-height: 1.6;
             position: relative;
             overflow-x: hidden;
         }
 
-        /* Subtle Ambient Glow */
         .ambient-glow {
             position: fixed;
             top: -120px;
             left: 50%;
             transform: translateX(-50%);
-            width: 750px;
-            height: 380px;
-            background: radial-gradient(circle, rgba(239, 68, 68, 0.08) 0%, rgba(248, 250, 252, 0) 70%);
+            width: 780px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(37, 99, 235, 0.08) 0%, rgba(248, 250, 252, 0) 70%);
             pointer-events: none;
             z-index: 0;
         }
 
         .container {
-            max-width: 720px;
+            max-width: 740px;
             width: 100%;
             position: relative;
             z-index: 10;
         }
 
-        /* Top Brand Card */
+        /* Top Identity */
         .brand-header {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 18px;
             padding: 0 4px;
         }
 
@@ -110,53 +114,64 @@
 
         .school-info p {
             font-size: 12px;
-            color: #64748b;
+            color: var(--text-muted);
         }
 
         .system-badge {
-            background: #eff6ff;
-            border: 1px solid #bfdbfe;
-            color: #1d4ed8;
+            background: var(--primary-soft);
+            border: 1px solid var(--primary-border);
+            color: var(--primary);
             font-size: 11px;
             font-weight: 700;
-            padding: 4px 10px;
+            padding: 5px 12px;
             border-radius: 999px;
             letter-spacing: 0.5px;
             text-transform: uppercase;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
         }
 
-        /* Main Notice Card */
+        .status-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #f59e0b;
+            box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.25);
+        }
+
+        /* Main Maintenance Card */
         .notice-card {
-            background: #ffffff;
-            border: 1px solid #e2e8f0;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
             border-radius: 20px;
-            box-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.08), 0 0 0 1px rgba(220, 38, 38, 0.08);
+            box-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.08);
             overflow: hidden;
+            margin-bottom: 18px;
         }
 
-        /* Banner Alert Ribbon */
-        .alert-banner {
-            background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+        .maintenance-banner {
+            background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
             color: #ffffff;
-            padding: 24px 28px;
+            padding: 26px 28px;
             display: flex;
-            align-items: flex-start;
+            align-items: center;
             gap: 16px;
-            box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.1);
         }
 
-        .alert-icon {
-            width: 48px;
-            height: 48px;
-            background: rgba(255, 255, 255, 0.2);
-            border-radius: 12px;
+        .banner-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.16);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 14px;
             display: flex;
             align-items: center;
             justify-content: center;
             flex-shrink: 0;
         }
 
-        .alert-icon svg {
+        .banner-icon svg {
             width: 26px;
             height: 26px;
             fill: none;
@@ -166,7 +181,7 @@
             stroke-linejoin: round;
         }
 
-        .alert-title h1 {
+        .banner-title h1 {
             font-size: 19px;
             font-weight: 800;
             letter-spacing: 0.2px;
@@ -175,227 +190,241 @@
             color: #ffffff;
         }
 
-        .alert-title p {
+        .banner-title p {
             font-size: 13px;
-            color: #fee2e2;
+            color: #dbeafe;
             font-weight: 500;
         }
 
-        /* Content Body */
         .card-body {
-            padding: 28px;
+            padding: 26px 28px;
         }
 
         .formal-text {
-            font-size: 13.5px;
-            color: #334155;
-            margin-bottom: 22px;
-            line-height: 1.6;
+            font-size: 14px;
+            color: var(--text-body);
+            margin-bottom: 20px;
+            line-height: 1.65;
         }
 
         .formal-text strong {
-            color: #0f172a;
+            color: var(--text-main);
         }
 
-        /* Grid Details */
-        .details-grid {
+        /* Status Info Grid */
+        .info-grid {
             display: grid;
-            grid-template-columns: 1fr 1fr;
+            grid-template-columns: repeat(3, 1fr);
             gap: 12px;
-            margin-bottom: 22px;
+            margin-bottom: 20px;
         }
 
-        @media (max-width: 580px) {
-            .details-grid {
+        @media (max-width: 600px) {
+            .info-grid {
                 grid-template-columns: 1fr;
             }
         }
 
-        .detail-item {
+        .info-item {
             background: #f8fafc;
             border: 1px solid #e2e8f0;
-            border-radius: 10px;
-            padding: 12px 16px;
+            border-radius: 12px;
+            padding: 12px 14px;
         }
 
-        .detail-label {
+        .info-label {
             font-size: 11px;
             text-transform: uppercase;
             letter-spacing: 0.5px;
-            color: #64748b;
+            color: var(--text-muted);
+            font-weight: 700;
             margin-bottom: 3px;
-            font-weight: 600;
         }
 
-        .detail-val {
-            font-size: 14px;
+        .info-val {
+            font-size: 13.5px;
             font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .info-val.highlight {
+            color: var(--primary);
+        }
+
+        .maintenance-note {
+            background: var(--warning-soft);
+            border: 1px solid var(--warning-border);
+            border-left: 4px solid #f59e0b;
+            padding: 12px 16px;
+            border-radius: 0 10px 10px 0;
+            font-size: 12.5px;
+            color: var(--warning-text);
+            line-height: 1.55;
+        }
+
+        /* Skillance Digital Indonesia Promo Card */
+        .promo-card {
+            background: #ffffff;
+            border: 1px solid #bfdbfe;
+            border-radius: 20px;
+            box-shadow: 0 12px 30px -12px rgba(37, 99, 235, 0.14);
+            padding: 24px 28px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .promo-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .promo-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .promo-logo {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 100%);
+            color: #ffffff;
+            font-weight: 800;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 4px 10px rgba(29, 78, 216, 0.25);
+        }
+
+        .promo-title-wrap h3 {
+            font-size: 16px;
+            font-weight: 800;
             color: #0f172a;
         }
 
-        .detail-val.danger {
-            color: #dc2626;
-            font-family: 'JetBrains Mono', monospace;
+        .promo-title-wrap p {
+            font-size: 12px;
+            color: #2563eb;
+            font-weight: 600;
         }
 
-        .detail-val.amount {
-            color: #0284c7;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 16px;
+        .promo-pill {
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            color: #1e40af;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+        }
+
+        .promo-desc {
+            font-size: 13.5px;
+            color: #334155;
+            margin-bottom: 16px;
+            line-height: 1.6;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        @media (max-width: 580px) {
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .service-chip {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 10px 12px;
+            display: flex;
+            align-items: flex-start;
+            gap: 9px;
+            font-size: 12.5px;
+            color: #1e293b;
+        }
+
+        .service-check {
+            width: 18px;
+            height: 18px;
+            border-radius: 6px;
+            background: #dbeafe;
+            color: #1d4ed8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 1px;
+            font-size: 11px;
             font-weight: 800;
         }
 
-        /* Bank Account Box */
-        .bank-box {
-            background: #f0f7ff;
-            border: 1px solid #bfdbfe;
-            border-radius: 12px;
-            padding: 16px 20px;
-            margin-bottom: 24px;
+        .promo-cta {
             display: flex;
             align-items: center;
             justify-content: space-between;
             flex-wrap: wrap;
             gap: 12px;
+            padding-top: 16px;
+            border-top: 1px dashed #cbd5e1;
         }
 
-        .bank-info {
-            display: flex;
-            flex-direction: column;
-            gap: 3px;
-        }
-
-        .bank-header-row {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .bank-tag {
-            background: #2563eb;
-            color: white;
-            font-size: 10.5px;
-            font-weight: 800;
-            padding: 2px 8px;
-            border-radius: 4px;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        .bank-name {
-            font-size: 13px;
-            font-weight: 600;
-            color: #1e40af;
-        }
-
-        .account-number {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 19px;
-            font-weight: 800;
-            color: #0f172a;
-            letter-spacing: 1px;
-        }
-
-        .account-holder {
-            font-size: 12px;
+        .promo-contact-info {
+            font-size: 12.5px;
             color: #475569;
         }
 
-        .copy-btn {
-            background: #ffffff;
-            border: 1px solid #cbd5e1;
+        .promo-contact-info strong {
             color: #0f172a;
+        }
+
+        .btn-wa {
             font-family: inherit;
-            font-size: 12px;
-            font-weight: 600;
-            padding: 8px 14px;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: all 0.2s;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
-        }
-
-        .copy-btn:hover {
-            background: #f1f5f9;
-            border-color: #94a3b8;
-        }
-
-        /* Action Buttons */
-        .actions-group {
-            display: flex;
-            gap: 12px;
-            flex-wrap: wrap;
-            margin-bottom: 20px;
-        }
-
-        .btn {
-            font-family: inherit;
-            font-size: 13.5px;
+            font-size: 13px;
             font-weight: 700;
-            padding: 12px 22px;
+            padding: 11px 20px;
             border-radius: 10px;
             text-decoration: none;
             display: inline-flex;
             align-items: center;
             justify-content: center;
             gap: 8px;
-            transition: all 0.2s ease;
-            cursor: pointer;
-            flex: 1 1 200px;
-            text-align: center;
-        }
-
-        .btn-wa {
             background: #16a34a;
             color: #ffffff;
-            box-shadow: 0 4px 15px rgba(22, 163, 74, 0.25);
-            border: none;
+            box-shadow: 0 4px 14px rgba(22, 163, 74, 0.25);
+            transition: all 0.2s ease;
         }
 
         .btn-wa:hover {
             background: #15803d;
             transform: translateY(-1px);
-            box-shadow: 0 6px 20px rgba(22, 163, 74, 0.35);
-        }
-
-        .btn-invoice {
-            background: #f8fafc;
-            color: #1e293b;
-            border: 1px solid #cbd5e1;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
-        }
-
-        .btn-invoice:hover {
-            background: #f1f5f9;
-            color: #0f172a;
-            border-color: #94a3b8;
-        }
-
-        /* Legal / Recovery Notice */
-        .recovery-info {
-            background: #fffbeb;
-            border: 1px solid #fef3c7;
-            border-left: 4px solid #f59e0b;
-            padding: 12px 16px;
-            border-radius: 0 8px 8px 0;
-            font-size: 12.5px;
-            color: #92400e;
-            line-height: 1.5;
+            box-shadow: 0 6px 18px rgba(22, 163, 74, 0.35);
         }
 
         /* Footer */
         .footer-note {
-            margin-top: 24px;
+            margin-top: 22px;
             text-align: center;
             font-size: 12px;
             color: #64748b;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 14px;
+            flex-wrap: wrap;
+            gap: 12px;
         }
 
         .footer-note a {
@@ -413,7 +442,7 @@
     <div class="ambient-glow"></div>
 
     <div class="container">
-        <!-- Top Identity -->
+        <!-- Top School Identity -->
         <header class="brand-header">
             <div class="school-identity">
                 <div class="school-logo-box">
@@ -429,121 +458,108 @@
                     <p>Sistem Informasi Manajemen Sekolah (SIMS)</p>
                 </div>
             </div>
-            <span class="system-badge">SIMS v2.0 Enterprise</span>
+            <span class="system-badge">
+                <span class="status-dot"></span>
+                Pemeliharaan Sistem
+            </span>
         </header>
 
-        <!-- Main Suspension Notice Card -->
+        <!-- Main Maintenance Card -->
         <main class="notice-card">
-            <!-- Red Banner Header -->
-            <div class="alert-banner">
-                <div class="alert-icon">
+            <div class="maintenance-banner">
+                <div class="banner-icon">
                     <svg viewBox="0 0 24 24">
-                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-                        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                        <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
                     </svg>
                 </div>
-                <div class="alert-title">
-                    <h1>LAYANAN SISTEM DITANGGUHKAN SEMENTARA</h1>
-                    <p>Status: Menunggu Konfirmasi Pelunasan Tagihan Operasional (Overdue)</p>
+                <div class="banner-title">
+                    <h1>SISTEM SEDANG DALAM PEMELIHARAAN</h1>
+                    <p>Scheduled Server Maintenance &bull; Peningkatan Performa &amp; Keamanan Layanan</p>
                 </div>
             </div>
 
-            <!-- Card Content -->
             <div class="card-body">
                 <p class="formal-text">
-                    Diberitahukan kepada <strong>Pihak Sekolah SMP Negeri 2 Tanggetada</strong> (Kepala Sekolah, Bendahara, Operator TU, Dewan Guru, dan Siswa) bahwa terhitung sejak tanggal jatuh tempo, 
-                    <strong>akses ke seluruh modul portal web, sistem presensi, LMS, dan aplikasi mobile SIMS untuk sementara waktu dinonaktifkan</strong> oleh penyedia layanan (Skillance Cloud).
-                    Hal ini merujuk pada <strong>Perjanjian Kerja Sama Operasional & Pemeliharaan Sistem SIMS (Pasal 4 Ayat 3 & 4)</strong> mengenai kewajiban penyelesaian biaya langganan bulanan.
+                    Mohon maaf atas ketidaknyamanannya. Saat ini portal web dan layanan <strong>Sistem Informasi Manajemen Sekolah (SIMS) SMP Negeri 2 Tanggetada</strong> sedang menjalani proses <strong>pemeliharaan sistem dan optimalisasi server berkala</strong> guna menjaga kecepatan, stabilitas, serta keamanan data akademik.
                 </p>
 
-                <!-- Grid Rincian Tagihan -->
-                <div class="details-grid">
-                    <div class="detail-item">
-                        <div class="detail-label">Nomor Invoice Resmi</div>
-                        <div class="detail-val">{{ $invoiceNumber }}</div>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <div class="info-label">Status Layanan</div>
+                        <div class="info-val highlight">Maintenance Berkala</div>
                     </div>
-                    <div class="detail-item">
-                        <div class="detail-label">Tanggal Jatuh Tempo</div>
-                        <div class="detail-val danger">{{ $dueDate }} (Lewat Jatuh Tempo)</div>
+                    <div class="info-item">
+                        <div class="info-label">Cakupan Sistem</div>
+                        <div class="info-val">Portal Web, LMS &amp; Aplikasi</div>
                     </div>
-                    <div class="detail-item">
-                        <div class="detail-label">Perihal Layanan</div>
-                        <div class="detail-val">Operasional & Pemeliharaan Cloud SIMS</div>
-                    </div>
-                    <div class="detail-item">
-                        <div class="detail-label">Total Tagihan Periode Berjalan</div>
-                        <div class="detail-val amount">{{ $nominal }}</div>
+                    <div class="info-item">
+                        <div class="info-label">Keamanan Data</div>
+                        <div class="info-val">Aman &amp; Terenkripsi</div>
                     </div>
                 </div>
 
-                <!-- Bank Instructions Box -->
-                <div class="bank-box">
-                    <div class="bank-info">
-                        <div class="bank-header-row">
-                            <span class="bank-tag">{{ $bankName }}</span>
-                            <span class="bank-name">Rekening Resmi Pengembang / Vendor</span>
-                        </div>
-                        <div class="account-number" id="accountNumberText">{{ $accountNumber }}</div>
-                        <div class="account-holder">Atas Nama: <strong>{{ $accountName }}</strong> &bull; Berita: <code>SIMS SMPN 2 TANGGETADA</code></div>
-                    </div>
-                    <button type="button" class="copy-btn" onclick="copyAccountNumber()">
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-                        </svg>
-                        <span id="copyBtnText">Salin No. Rek</span>
-                    </button>
-                </div>
-
-                <!-- Action CTA Buttons -->
-                <div class="actions-group">
-                    <a href="{{ $whatsappUrl }}" target="_blank" rel="noopener noreferrer" class="btn btn-wa">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.698c.993.587 1.956.887 2.801.887 3.177 0 5.766-2.588 5.766-5.768 0-3.18-2.587-5.772-5.771-5.772zm3.392 8.243c-.145.409-.844.757-1.18.796-.341.04-.77.065-2.228-.537-1.742-.722-2.855-2.482-2.942-2.597-.087-.116-.708-.941-.708-1.793 0-.852.447-1.272.607-1.446.16-.175.348-.219.465-.219.116 0 .233.001.335.006.107.005.25.04.39.378.145.349.494 1.206.538 1.293.044.088.073.19.015.305-.058.117-.088.19-.175.292-.087.102-.184.227-.263.306-.087.087-.179.182-.077.357.102.175.453.747.971 1.208.667.594 1.23.778 1.405.865.175.088.277.073.379-.044.102-.117.437-.51.554-.685.117-.175.233-.146.393-.087.16.058 1.018.48 1.193.568.175.087.292.131.335.204.043.073.043.423-.102.832z"/>
-                        </svg>
-                        Konfirmasi Pembayaran via WhatsApp ({{ $whatsapp }})
-                    </a>
-                    <a href="{{ $invoiceUrl }}" target="_blank" class="btn btn-invoice">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                            <polyline points="14 2 14 8 20 8"></polyline>
-                            <line x1="16" y1="13" x2="8" y2="13"></line>
-                            <line x1="16" y1="17" x2="8" y2="17"></line>
-                            <polyline points="10 9 9 9 8 9"></polyline>
-                        </svg>
-                        Lihat Dokumen Invoice Resmi (A4)
-                    </a>
-                </div>
-
-                <!-- Recovery Procedure -->
-                <div class="recovery-info">
-                    <strong>Prosedur Pemulihan Akses:</strong> Segera lakukan penyelesaian pembayaran sesuai invoice dan kirimkan bukti transfer ke WhatsApp Pengembang (<strong>{{ $whatsapp }}</strong>). Sistem dan seluruh data sekolah akan dipulihkan secara instan (*instant reactivation*) dalam waktu kurang dari 5 menit setelah verifikasi.
+                <div class="maintenance-note">
+                    <strong>Informasi Akses:</strong> Seluruh data siswa, guru, absensi, dan arsip sekolah tetap aman dan tersimpan dengan baik. Layanan akan kembali dapat diakses secara normal setelah proses pemeliharaan dan sinkronisasi pengelola selesai dilakukan.
                 </div>
             </div>
         </main>
 
+        <!-- Skillance Digital Indonesia Advertisement / Promo Card -->
+        <section class="promo-card" aria-label="Layanan Skillance Digital Indonesia">
+            <div class="promo-header">
+                <div class="promo-brand">
+                    <div class="promo-logo">S</div>
+                    <div class="promo-title-wrap">
+                        <h3>Skillance Digital Indonesia</h3>
+                        <p>Software House, Website Sekolah &amp; Konsultan IT Pendidikan</p>
+                    </div>
+                </div>
+                <span class="promo-pill">Partner Digitalisasi Sekolah</span>
+            </div>
+
+            <p class="promo-desc">
+                Butuh website resmi sekolah, sistem presensi QR/RFID, aplikasi Android/iOS, atau sistem informasi manajemen terintegrasi untuk instansi Anda? Percayakan transformasi digital sekolah &amp; bisnis Anda bersama <strong>Skillance Digital Indonesia</strong>.
+            </p>
+
+            <div class="services-grid">
+                <div class="service-chip">
+                    <span class="service-check">✓</span>
+                    <div><strong>Website Sekolah &amp; PPDB Online</strong><br><span style="color:#64748b; font-size:11.5px;">Domain resmi .sch.id &amp; desain modern</span></div>
+                </div>
+                <div class="service-chip">
+                    <span class="service-check">✓</span>
+                    <div><strong>SIMS &amp; Presensi QR / RFID</strong><br><span style="color:#64748b; font-size:11.5px;">Notifikasi WhatsApp &amp; pantauan real-time</span></div>
+                </div>
+                <div class="service-chip">
+                    <span class="service-check">✓</span>
+                    <div><strong>Aplikasi Mobile Android &amp; iOS</strong><br><span style="color:#64748b; font-size:11.5px;">Portal siswa, guru, dan wali murid</span></div>
+                </div>
+                <div class="service-chip">
+                    <span class="service-check">✓</span>
+                    <div><strong>Custom Software &amp; Maintenance</strong><br><span style="color:#64748b; font-size:11.5px;">Cloud server stabil &amp; pendampingan penuh</span></div>
+                </div>
+            </div>
+
+            <div class="promo-cta">
+                <div class="promo-contact-info">
+                    Konsultasi &amp; Pemesanan Layanan:<br>
+                    <strong>WhatsApp: {{ $whatsappDisplay }}</strong> &bull; Web: <strong>skillance.cloud</strong>
+                </div>
+                <a href="{{ $whatsappUrl }}" target="_blank" rel="noopener noreferrer" class="btn-wa">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.698c.993.587 1.956.887 2.801.887 3.177 0 5.766-2.588 5.766-5.768 0-3.18-2.587-5.772-5.771-5.772zm3.392 8.243c-.145.409-.844.757-1.18.796-.341.04-.77.065-2.228-.537-1.742-.722-2.855-2.482-2.942-2.597-.087-.116-.708-.941-.708-1.793 0-.852.447-1.272.607-1.446.16-.175.348-.219.465-.219.116 0 .233.001.335.006.107.005.25.04.39.378.145.349.494 1.206.538 1.293.044.088.073.19.015.305-.058.117-.088.19-.175.292-.087.102-.184.227-.263.306-.087.087-.179.182-.077.357.102.175.453.747.971 1.208.667.594 1.23.778 1.405.865.175.088.277.073.379-.044.102-.117.437-.51.554-.685.117-.175.233-.146.393-.087.16.058 1.018.48 1.193.568.175.087.292.131.335.204.043.073.043.423-.102.832z"/>
+                    </svg>
+                    Hubungi Skillance ({{ $whatsappDisplay }})
+                </a>
+            </div>
+        </section>
+
         <!-- Footer Note -->
         <footer class="footer-note">
-            <span>&copy; {{ date('Y') }} Skillance Cloud &bull; Layanan Pengelolaan SIMS Sekolah</span>
+            <span>&copy; {{ date('Y') }} Skillance Digital Indonesia &bull; Solusi Digital Pendidikan</span>
             <span>&bull;</span>
             <a href="{{ route('dev.portal.login') }}">Pengembang</a>
         </footer>
     </div>
-
-    <script>
-        function copyAccountNumber() {
-            const accText = document.getElementById('accountNumberText').innerText.trim();
-            navigator.clipboard.writeText(accText).then(() => {
-                const btnText = document.getElementById('copyBtnText');
-                const orig = btnText.innerText;
-                btnText.innerText = 'Tersalin!';
-                setTimeout(() => {
-                    btnText.innerText = orig;
-                }, 2000);
-            }).catch(() => {
-                alert('Nomor Rekening: ' + accText);
-            });
-        }
-    </script>
 </body>
 </html>

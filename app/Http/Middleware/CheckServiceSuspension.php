@@ -46,22 +46,15 @@ class CheckServiceSuspension
         if ($request->expectsJson() || $request->is('api/*')) {
             return response()->json([
                 'status' => false,
-                'code' => 'SERVICE_SUSPENDED',
-                'message' => 'Layanan SIMS ditangguhkan sementara dikarenakan tagihan operasional melewati batas jatuh tempo. Silakan hubungi pengelola sistem.',
+                'code' => 'SERVICE_MAINTENANCE',
+                'message' => 'Sistem SIMS sedang dalam pemeliharaan (maintenance) berkala untuk peningkatan layanan. Silakan coba beberapa saat lagi.',
             ], 503);
         }
 
         return response()->view('billing.suspended', [
-            'invoiceNumber' => 'INV/SIMS/2026/XII/003',
-            'contractNumber' => '01/SPK-SIMS/SMPN2/2026',
-            'dueDate' => '05 Desember 2026',
-            'bankName' => 'SeaBank',
-            'accountNumber' => '901376460015',
-            'accountName' => 'Muh Arsyad Ramsi',
-            'nominal' => 'Rp 400.000,-',
             'whatsapp' => '082291700778',
-            'whatsappUrl' => 'https://wa.me/6282291700778?text='.urlencode('Halo Pengembang SIMS (Skillance Cloud), kami dari SMPN 2 Tanggetada ingin melakukan konfirmasi penyelesaian pembayaran tagihan operasional sistem bulan ke-3 (INV/SIMS/2026/XII/003).'),
-            'invoiceUrl' => url('/dokumen/invoice-bulan-3.html'),
+            'whatsappDisplay' => '0822-9170-0778',
+            'whatsappUrl' => 'https://wa.me/6282291700778?text='.urlencode('Halo Skillance Digital Indonesia, saya ingin berkonsultasi mengenai layanan pembuatan website / sistem informasi sekolah (SIMS).'),
         ], 503);
     }
 

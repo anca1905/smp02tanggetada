@@ -24,15 +24,13 @@ class ServiceSuspensionTest extends TestCase
         $response = $this->get('/');
 
         $response->assertStatus(503);
-        $response->assertSee('LAYANAN SISTEM DITANGGUHKAN SEMENTARA');
-        $response->assertSee('INV/SIMS/2026/XII/003');
-        $response->assertSee('05 Desember 2026');
-        $response->assertSee('SeaBank');
-        $response->assertSee('901376460015');
-        $response->assertSee('Muh Arsyad Ramsi');
-        $response->assertSee('Rp 400.000,-');
-        $response->assertSee('082291700778');
+        $response->assertSee('SISTEM SEDANG DALAM PEMELIHARAAN');
+        $response->assertSee('Skillance Digital Indonesia');
+        $response->assertSee('0822-9170-0778');
         $response->assertSee('https://wa.me/6282291700778', false);
+        $response->assertDontSee('Overdue');
+        $response->assertDontSee('Jatuh Tempo');
+        $response->assertDontSee('SeaBank');
     }
 
     public function test_when_suspended_login_routes_return_503(): void
@@ -43,7 +41,7 @@ class ServiceSuspensionTest extends TestCase
         $response = $this->get('/login');
 
         $response->assertStatus(503);
-        $response->assertSee('LAYANAN SISTEM DITANGGUHKAN SEMENTARA');
+        $response->assertSee('SISTEM SEDANG DALAM PEMELIHARAAN');
     }
 
     public function test_when_suspended_api_routes_return_503_json(): void
@@ -59,7 +57,7 @@ class ServiceSuspensionTest extends TestCase
         $response->assertStatus(503);
         $response->assertJson([
             'status' => false,
-            'code' => 'SERVICE_SUSPENDED',
+            'code' => 'SERVICE_MAINTENANCE',
         ]);
     }
 
@@ -120,6 +118,6 @@ class ServiceSuspensionTest extends TestCase
         $response = $this->get('/login');
 
         $response->assertStatus(200);
-        $response->assertDontSee('LAYANAN SISTEM DITANGGUHKAN SEMENTARA');
+        $response->assertDontSee('SISTEM SEDANG DALAM PEMELIHARAAN');
     }
 }
