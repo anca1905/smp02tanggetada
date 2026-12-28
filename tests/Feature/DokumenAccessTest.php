@@ -30,6 +30,8 @@ class DokumenAccessTest extends TestCase
         $response->assertStatus(200);
         $content = file_get_contents($response->getFile()->getPathname());
         $this->assertStringContainsString('INV/SIMS/2027/I/004', $content);
+        $this->assertStringContainsString('25 Desember 2026', $content);
+        $this->assertStringContainsString('25 - 30 Des 2026', $content);
         $this->assertStringContainsString('Rp 500.000', $content);
         $this->assertStringContainsString('Lima Ratus Ribu Rupiah', $content);
         $this->assertStringContainsString('data:image/jpeg;base64,', $content);
